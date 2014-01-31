@@ -1,4 +1,4 @@
-# Basic Usage
+### Basic Usage
 
 You can use TeXZilla in a commonJS program:
 
@@ -48,6 +48,6 @@ The public API is:
       TeXZilla.setDOMParser(Cc["@mozilla.org/xmlextras/domparser;1"].
                             createInstance(Ci.nsIDOMParser));
 
-# Automatically parsing inline TeX expressions in your Web page
+### Automatically parsing inline TeX expressions in your Web page
 
 TODO
