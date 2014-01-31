@@ -50,4 +50,34 @@ The public API is:
 
 ### Automatically parsing inline TeX expressions in your Web page
 
-TODO
+This simple script will convert the TeX content of all the `<span>` and `<div>` elements with `class="tex"` into inline and display MathML equations:
+
+      TeXZilla-parse.js
+
+      (function() {
+        window.addEventListener("DOMContentLoaded",  function() {
+          var i;
+          var spans = document.querySelectorAll("span.tex");
+          for (i = 0; i < spans.length; i++) {
+            spans[i].parentNode.
+              replaceChild(TeXZilla.toMathML(spans[i].textContent), spans[i]);
+          }
+          var divs = document.querySelectorAll("div.tex");
+          for (i = 0; i < divs.length; i++) {
+            divs[i].parentNode.
+              replaceChild(TeXZilla.toMathML(divs[i].textContent, true), divs[i]);
+          }
+        });
+      })();
+
+To use it, just do
+
+      <script type="text/javascript" src="TeXZilla-min.js"/>
+      <script type="text/javascript" src="TeXZilla-min.js"/>
+
+      ...
+
+      ... <div class="tex">∑_{n=1}^{+∞} \frac{1}{n^2} = \frac{π^2}{6}</div> ...
+      ... <span class="tex">\frac{\sqrt{x_1}}{3} + y^2</span>...
+
+TODO: try with Web Components Custom Element (http://www.x-tags.org/)???
