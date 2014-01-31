@@ -80,4 +80,6 @@ To use it, just do
       ... <div class="tex">∑_{n=1}^{+∞} \frac{1}{n^2} = \frac{π^2}{6}</div> ...
       ... <span class="tex">\frac{\sqrt{x_1}}{3} + y^2</span>...
 
+Note that as any normal HTML document, the special characters < and & must be escaped (&amp;lt; and &amp;amp;)
+
 TODO: try with Web Components Custom Element (http://www.x-tags.org/)???
