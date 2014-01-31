@@ -73,7 +73,7 @@ This simple script will convert the TeX content of all the `<span>` and `<div>` 
 To use it, just do
 
       <script type="text/javascript" src="TeXZilla-min.js"/>
-      <script type="text/javascript" src="TeXZilla-min.js"/>
+      <script type="text/javascript" src="TeXZilla-parse.js"/>
 
       ...
 
