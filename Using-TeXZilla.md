@@ -1,4 +1,4 @@
-### Basic Usage
+### Usage in a CommonJS program or Web page
 
 You can use TeXZilla in a commonJS program:
 
