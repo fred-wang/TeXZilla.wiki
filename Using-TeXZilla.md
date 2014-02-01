@@ -48,7 +48,7 @@ The public API is:
       TeXZilla.setDOMParser(Cc["@mozilla.org/xmlextras/domparser;1"].
                             createInstance(Ci.nsIDOMParser));
 
-### Automatically parsing inline TeX expressions in your Web page
+### Inline TeX expressions in your Web page
 
 This simple script will convert the TeX content of all the `<span>` and `<div>` elements with `class="tex"` into inline and display MathML equations:
 
@@ -82,4 +82,6 @@ To use it, just do
 
 Note that as any normal HTML document, the special characters < and & must be escaped (&amp;lt; and &amp;amp;)
 
-TODO: try with Web Components Custom Element (http://www.x-tags.org/)???
+### Web Components Custom Element
+
+TODO: try http://www.x-tags.org/???
