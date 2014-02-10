@@ -10,6 +10,14 @@ TeXZilla support most of (La)TeX mathematical commands, e.g. `\frac{}{}`, `\int`
 
 Please note that in (La)TeX symbols are input as commands but TeXZilla don't see they in the same way.
 
+## Non-(La)TeX Commands
+
+TeXZilla support some non-(La)TeX commands that came from MathML like:
+
+- `\mn`
+- `\ms`
+- `\mtext`
+
 ## Environments
 
 **TeXZilla only support environments that can be used inside mathematical mode.**
