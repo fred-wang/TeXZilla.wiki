@@ -1,5 +1,3 @@
-### Public API
-
 ## TeXZilla.toMathMLString
 
       TeXZilla.toMathMLString = function(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
