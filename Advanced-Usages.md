@@ -18,4 +18,4 @@ Note that as any normal HTML document, the special characters < and & must be es
 
 ### Web Components Custom Element
 
-TODO: try http://www.x-tags.org/???
+You can also use TeXZilla as an [x-tex](https://github.com/fred-wang/x-tex) tag. See [this example](http://fred-wang.github.io/x-tex/demo/).
