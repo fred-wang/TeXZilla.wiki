@@ -60,31 +60,11 @@ By default, TeXZilla will return parsing errors in an `<merror>` element. You ca
 
 ### Extracting the original TeX source
 
-The TeXZilla converter will save the TeX source in a [semantics annotation](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/semantics). You can retrieve it using `TeXZilla.getTeXSource`. See [this example](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html) to show the TeX source when the user double clicks on a MathML equation. Note that other tools may access this TeX source such as the [MathML copy](https://addons.mozilla.org/en-US/firefox/addon/mathml-copy/) add-on.
+The TeXZilla converter will save the TeX source in a [semantics annotation](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/semantics). You can retrieve it using `TeXZilla.getTeXSource`. For example this simple [TeXZilla-show-source.js](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html) script will show the TeX source when the user double clicks on a MathML equation. Note that other tools may access this TeX source such as the [MathML copy](https://addons.mozilla.org/en-US/firefox/addon/mathml-copy/) add-on.
 
 ### Parsing TeX expressions in your Web page
 
-This simple script will convert the TeX content of all the `<span>` and `<div>` elements with `class="tex"` into inline and display MathML equations:
-
-      TeXZilla-parse.js
-
-      (function() {
-        window.addEventListener("DOMContentLoaded",  function() {
-          var i;
-          var spans = document.querySelectorAll("span.tex");
-          for (i = 0; i < spans.length; i++) {
-            spans[i].parentNode.
-              replaceChild(TeXZilla.toMathML(spans[i].textContent), spans[i]);
-          }
-          var divs = document.querySelectorAll("div.tex");
-          for (i = 0; i < divs.length; i++) {
-            divs[i].parentNode.
-              replaceChild(TeXZilla.toMathML(divs[i].textContent, true), divs[i]);
-          }
-        });
-      })();
-
-To use it, just do
+This simple [TeXZilla-parse.js](http://fred-wang.github.io/TeXZilla/examples/TeXZilla-parse.js) script will convert the TeX content of all the `<span>` and `<div>` elements with `class="tex"` into inline and display MathML equations. To use it, just do
 
       <script type="text/javascript" src="TeXZilla-min.js"/>
       <script type="text/javascript" src="TeXZilla-parse.js"/>
