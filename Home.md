@@ -10,7 +10,7 @@
 * [toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring)
 * [toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml)
 * [getTeXSource](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-gettexsource)
-* [setdomparser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser)
+* [setDomParser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser)
 
 ### Applications and Web pages using TeXZilla
 
