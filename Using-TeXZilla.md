@@ -23,10 +23,14 @@
 
       TeXZilla.setDOMParser = function(aDOMParser)
 
-  sets TeXZilla's DOMParser to the DOMParser instance aDOMParser. TeXZilla
-  tries to automatically initialized its DOMParser to `new DOMParser()`.
-  Otherwise it remains null and you must use TeXZilla.setDOMParser to set it
-  yourself. For example using Mozilla's XPCOM interface:
+  sets TeXZilla's DOMParser to the DOMParser instance aDOMParser. Note that
+  TeXZilla tries to automatically initialized its DOMParser to `new DOMParser()`
+  and otherwise leave it null.
+
+### Setting the DOM Parser
+
+  If `new DOMParser()` does not work in your Javascript program, you must set the DOM parser by hand.
+  For example using Mozilla's XPCOM interface:
 
       TeXZilla.setDOMParser(Components.
                             classes["@mozilla.org/xmlextras/domparser;1"].
