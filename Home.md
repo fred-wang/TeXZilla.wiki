@@ -17,7 +17,7 @@
 
 * [Show the TeX source when the user double clicks on a MathML expression](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-show-the-tex-source-when-the-user-double-clicks-on-a-mathml-expression)
 * [Parsing TeX expressions in your Web page](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-parsing-tex-expressions-in-your-web-page)
-* [Using as an &lt;x-tex&gt; tag](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-web-components-custom-element)
+* [Using TeXZilla as an &lt;x-tex&gt; tag](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-web-components-custom-element)
 
 ### Applications and Web pages using TeXZilla
 
