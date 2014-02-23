@@ -1,3 +1,7 @@
+### Show the TeX source when the user double clicks on a MathML expression
+
+This simple [TeXZilla-show-source.js](http://fred-wang.github.io/TeXZilla/examples/TeXZilla-show-source.js) script will show the TeX source when the user double clicks on a MathML equation. See [this example](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html). Note that you really don't need the TeXZilla parser to do that and can only copy the `getTeXSourceInternal` function (see https://github.com/fred-wang/TeXZilla/blob/master/TeXZilla.jison).
+
 ### Parsing TeX expressions in your Web page
 
 This simple [TeXZilla-parse.js](http://fred-wang.github.io/TeXZilla/examples/TeXZilla-parse.js) script will convert the TeX content of all the `<span>` and `<div>` elements with `class="tex"` into inline and display MathML equations. To use it, just do
