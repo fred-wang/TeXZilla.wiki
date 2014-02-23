@@ -6,15 +6,14 @@
   aDisplay and aRTL indicates whether the MathML output should be in display
   mode and in RTL direction respectively. An optional boolean aThrowExceptionOnError
   was introduced in TeXZilla 0.9.3 and indicates whether TeXZilla should throw an
-  exception when parsing fails (instead of the default behavior of returning the
-  error message in an `<merror>` element).
+  exception when parsing fails.
 
 ## TeXZilla.toMathML
 
       TeXZilla.toMathML = function(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
 
   is the same as TeXZilla.toMathMLString, but returns a MathML DOM element. This
-  requires to have a DOMParser API available (see TeXZilla.setDOMParser below).
+  requires to have a DOMParser API available (see [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below).
 
 ## TeXZilla.getTeXSource
 
@@ -23,7 +22,7 @@
   returns the TeX source attached to aMathMLElement via a semantics annotation
   or null if none is found. aMathMLElement is either a string or a MathML DOM
   element. This requires to have a DOMParser API available (see
-  TeXZilla.setDOMParser below).
+  [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below).
 
 ## TeXZilla.setDOMParser
 
