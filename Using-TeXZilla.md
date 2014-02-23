@@ -11,7 +11,7 @@ or from a Web page:
       ...
       var MathMLElement = TeXZilla.toMathML("\\sqrt{\\frac{x}{2}+y}");
 
-The public API is:
+### Public API
 
       TeXZilla.toMathMLString = function(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
 
