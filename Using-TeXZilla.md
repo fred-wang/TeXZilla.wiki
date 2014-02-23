@@ -1,6 +1,6 @@
 ### Usage in a CommonJS program or Web page
 
-You can use TeXZilla in a commonJS program:
+You can use TeXZilla the standard way in a commonJS program:
 
       var TeXZilla = require("./TeXZilla");
       console.log(TeXZilla.toMathMLString("\\sqrt{\\frac{x}{2}+y}"));
