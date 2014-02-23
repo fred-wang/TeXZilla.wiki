@@ -60,7 +60,7 @@ By default, TeXZilla will return parsing errors in an `<merror>` element. You ca
 
 ### Extracting the original TeX source
 
-The TeXZilla converter will save the TeX source in a [semantics annotation](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/semantics). You can retrieve it using `TeXZilla.getTeXSource`. For example this simple [TeXZilla-show-source.js](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html) script will show the TeX source when the user double clicks on a MathML equation. Note that other tools may access this TeX source such as the [MathML copy](https://addons.mozilla.org/en-US/firefox/addon/mathml-copy/) add-on.
+The TeXZilla converter will save the TeX source in a [semantics annotation](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/semantics). You can retrieve it using `TeXZilla.getTeXSource`. For example this simple [TeXZilla-show-source.js](http://fred-wang.github.io/TeXZilla/examples/TeXZilla-show-source.js) script will show the TeX source when the user double clicks on a MathML equation. See [this example](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html). Note that other tools may access this TeX source such as the [MathML copy](https://addons.mozilla.org/en-US/firefox/addon/mathml-copy/) add-on.
 
 ### Parsing TeX expressions in your Web page
 
