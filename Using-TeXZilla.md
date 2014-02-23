@@ -1,20 +1,23 @@
 ### Usage in a CommonJS program or Web page
 
-You can use TeXZilla the standard way in a commonJS program:
+You can use TeXZilla the standard way in any Javascript program. For example in a commonJS program, to convert a TeX source into a MathML source:
 
       var TeXZilla = require("./TeXZilla");
       console.log(TeXZilla.toMathMLString("\\sqrt{\\frac{x}{2}+y}"));
 
-or from a Web page:
+Or in a Web Page, to convert a TeX source into a MathML DOM element.
 
       <script type="text/javascript" src="TeXZilla-min.js"></script>
       ...
       var MathMLElement = TeXZilla.toMathML("\\sqrt{\\frac{x}{2}+y}");
 
+### Specifying display and RTL modes
+
+One can use the MathML display="block" and dir="rtl" attributes on the [&lt;math&gt](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/math) element to render equations in display and RTL modes respectively. You can pass optional booleans `aDisplay` and `aRTL` to [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillagettexsource) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillagettexsource) in order to ask TeXZilla to do that.
+
 ### Setting the DOM Parser
 
-  If `new DOMParser()` does not work in your Javascript program, you must set the DOM parser by hand.
-  For example using Mozilla's XPCOM interface:
+  Some TeXZilla functions require a DOM Parser. If `new DOMParser()` does not work in your Javascript program, you must set the DOM parser by hand. For example using Mozilla's XPCOM interface:
 
       TeXZilla.setDOMParser(Components.
                             classes["@mozilla.org/xmlextras/domparser;1"].
@@ -27,11 +30,11 @@ or from a Web page:
                             createInstance(Ci.nsIDOMParser));
 ### Handling Parsing Error
 
-By default, TeXZilla will return parsing errors in an `<merror>` element. You can change that behavior by specifying aThrowExceptionOnError = true when calling `TeXZilla.toMathMLString` or `TeXZilla.toMathML`. In that case, TeXZilla will throw an exception that you can catch normally. See [this example](http://fred-wang.github.io/TeXZilla/examples/handleParsingError.html) that demonstrates an automatic preview.
+By default, TeXZilla will return parsing errors in an `<merror>` element. You can change that behavior by specifying aThrowExceptionOnError = true when calling [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillagettexsource) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillagettexsource). In that case, TeXZilla will throw an exception that you can catch normally. See [this example](http://fred-wang.github.io/TeXZilla/examples/handleParsingError.html) that demonstrates an automatic preview dealing with parsing failures.
 
 ### Extracting the original TeX source
 
-The TeXZilla converter will save the TeX source in a [semantics annotation](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/semantics). You can retrieve it using `TeXZilla.getTeXSource`. For example this simple [TeXZilla-show-source.js](http://fred-wang.github.io/TeXZilla/examples/TeXZilla-show-source.js) script will show the TeX source when the user double clicks on a MathML equation. See [this example](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html). Note that other tools may access this TeX source such as the [MathML copy](https://addons.mozilla.org/en-US/firefox/addon/mathml-copy/) add-on.
+The TeXZilla converter will save the TeX source in a [semantics annotation](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/semantics). You can retrieve it using [TeXZilla.getTeXSource](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillagettexsource). For example this simple [TeXZilla-show-source.js](http://fred-wang.github.io/TeXZilla/examples/TeXZilla-show-source.js) script will show the TeX source when the user double clicks on a MathML equation. See [this example](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html). Note that other tools may access this TeX source such as the [MathML copy](https://addons.mozilla.org/en-US/firefox/addon/mathml-copy/) add-on.
 
 ### Parsing TeX expressions in your Web page
 
