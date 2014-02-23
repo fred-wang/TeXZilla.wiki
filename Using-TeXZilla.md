@@ -1,16 +1,3 @@
-### Usage in a CommonJS program or Web page
-
-You can use TeXZilla in a commonJS program:
-
-      var TeXZilla = require("./TeXZilla");
-      console.log(TeXZilla.toMathMLString("\\sqrt{\\frac{x}{2}+y}"));
-
-or from a Web page:
-
-      <script type="text/javascript" src="TeXZilla-min.js"></script>
-      ...
-      var MathMLElement = TeXZilla.toMathML("\\sqrt{\\frac{x}{2}+y}");
-
 ### Public API
 
       TeXZilla.toMathMLString = function(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
@@ -50,6 +37,19 @@ or from a Web page:
       var {Cc, Ci} = require("chrome");
       TeXZilla.setDOMParser(Cc["@mozilla.org/xmlextras/domparser;1"].
                             createInstance(Ci.nsIDOMParser));
+
+### Usage in a CommonJS program or Web page
+
+You can use TeXZilla in a commonJS program:
+
+      var TeXZilla = require("./TeXZilla");
+      console.log(TeXZilla.toMathMLString("\\sqrt{\\frac{x}{2}+y}"));
+
+or from a Web page:
+
+      <script type="text/javascript" src="TeXZilla-min.js"></script>
+      ...
+      var MathMLElement = TeXZilla.toMathML("\\sqrt{\\frac{x}{2}+y}");
 
 ### Inline TeX expressions in your Web page
 
