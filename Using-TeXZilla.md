@@ -13,13 +13,16 @@ or from a Web page:
 
 The public API is:
 
-      TeXZilla.toMathMLString = function(aTeX, aDisplay, aRTL)
+      TeXZilla.toMathMLString = function(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
 
   converts the TeX string aTeX into a MathML source. The optional boolean
   aDisplay and aRTL indicates whether the MathML output should be in display
-  mode and in RTL direction respectively.
+  mode and in RTL direction respectively. An optional boolean aThrowExceptionOnError
+  was introduced in TeXZilla 0.9.3 and indicates whether TeXZilla should throw an
+  exception when parsing fails (instead of the default behavior of returning the
+  error message in an `<merror>` element).
 
-      TeXZilla.toMathML = function(aTeX, aDisplay, aRTL)
+      TeXZilla.toMathML = function(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
 
   is the same as TeXZilla.toMathMLString, but returns a MathML DOM element. This
   requires to have a DOMParser API available (see TeXZilla.setDOMParser below).
