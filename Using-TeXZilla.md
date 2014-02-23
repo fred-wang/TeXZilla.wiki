@@ -5,7 +5,7 @@ You can use TeXZilla the standard way in any Javascript program. For example in 
       var TeXZilla = require("./TeXZilla");
       console.log(TeXZilla.toMathMLString("\\sqrt{\\frac{x}{2}+y}"));
 
-Or in a Web Page, to convert a TeX source into a MathML DOM element.
+Or in a Web Page, to convert a TeX source into a MathML DOM element:
 
       <script type="text/javascript" src="TeXZilla-min.js"></script>
       ...
@@ -13,11 +13,11 @@ Or in a Web Page, to convert a TeX source into a MathML DOM element.
 
 ### Specifying display and RTL modes
 
-One can use the MathML display="block" and dir="rtl" attributes on the [&lt;math&gt;](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/math) element to render equations in display and RTL modes respectively. You can pass optional booleans `aDisplay` and `aRTL` to [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml) in order to ask TeXZilla to do that.
+One can use the MathML display="block" and dir="rtl" attributes on the [&lt;math&gt;](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/math) element to render equations in display and RTL modes respectively. You can pass optional booleans `aDisplay` and `aRTL` to [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml) in order to ask TeXZilla to do that. See the [live demo](http://fred-wang.github.io/TeXZilla/) for how these attributes are handled.
 
 ### Handling Parsing Error
 
-By default, TeXZilla will return parsing errors in an [merror](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/merror) element. You can change that behavior by specifying aThrowExceptionOnError = true when calling [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring). In that case, TeXZilla will throw an exception that you can catch normally. See [this example](http://fred-wang.github.io/TeXZilla/examples/handleParsingError.html) that demonstrates an automatic preview dealing with parsing failures.
+By default, TeXZilla will return parsing errors in an [merror](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/merror) element. You can change that behavior by specifying aThrowExceptionOnError = true when calling [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml). In that case, TeXZilla will throw an exception that you can catch normally. See [this example](http://fred-wang.github.io/TeXZilla/examples/handleParsingError.html) that demonstrates an automatic preview dealing with parsing failures.
 
 ### Extracting the original TeX source
 
@@ -25,7 +25,7 @@ The TeXZilla converter will save the TeX source in a [semantics annotation](http
 
 ### Setting the DOM Parser
 
-  Some TeXZilla functions require a DOM Parser. If `new DOMParser()` does not work in your Javascript program, you must set the DOM parser by hand using the [setDomParser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser) function. For example using Mozilla's XPCOM interface:
+  Some TeXZilla functions require a DOM Parser. If `new DOMParser()` does not work in your Javascript program, you must set the DOM parser by hand using the [setDOMParser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser) function. For example using Mozilla's XPCOM interface:
 
       TeXZilla.setDOMParser(Components.
                             classes["@mozilla.org/xmlextras/domparser;1"].
