@@ -1,10 +1,10 @@
 ### Using TeXZilla
 
-* [Usage in a CommonJS program or Web page](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-in-a-commonjs-program-or-web-page)
-* [Setting the DOM Parser](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-setting-the-dom-parser)
+* [Usage in a CommonJS program or Web page](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-basic-usage-in-a-commonjs-program-or-web-page)
+* [Specifying display and RTL modes](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-specifying-display-and-rtl-modes)
 * [Handling Parsing Errors](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-handling-parsing-error)
 * [Extracting the original TeX source](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-extracting-the-original-tex-source)
-* [Parsing TeX expressions in your Web Page](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-parsing-tex-expressions-in-your-web-page)
+* [Setting the DOM Parser](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-setting-the-dom-parser)
 
 ### Public API
 
@@ -12,6 +12,11 @@
 * [toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml)
 * [getTeXSource](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-gettexsource)
 * [setDOMParser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser)
+
+### Advanced Usages
+
+* [Show the TeX source when the user double clicks on a MathML expression](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-show-the-tex-source-when-the-user-double-clicks-on-a-mathml-expression)
+* [Parsing TeX expressions in your Web page](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-parsing-tex-expressions-in-your-web-page)
 
 ### Applications and Web pages using TeXZilla
 
