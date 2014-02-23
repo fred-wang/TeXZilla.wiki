@@ -1,3 +1,16 @@
+### Usage in a CommonJS program or Web page
+
+You can use TeXZilla in a commonJS program:
+
+      var TeXZilla = require("./TeXZilla");
+      console.log(TeXZilla.toMathMLString("\\sqrt{\\frac{x}{2}+y}"));
+
+or from a Web page:
+
+      <script type="text/javascript" src="TeXZilla-min.js"></script>
+      ...
+      var MathMLElement = TeXZilla.toMathML("\\sqrt{\\frac{x}{2}+y}");
+
 ### Public API
 
       TeXZilla.toMathMLString = function(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
@@ -41,21 +54,15 @@
       var {Cc, Ci} = require("chrome");
       TeXZilla.setDOMParser(Cc["@mozilla.org/xmlextras/domparser;1"].
                             createInstance(Ci.nsIDOMParser));
+### Handling Parsing Error
 
-### Usage in a CommonJS program or Web page
+By default, TeXZilla will return parsing errors in an `<merror>` element. You can change that behavior by specifying aThrowExceptionOnError = true when calling `TeXZilla.toMathMLString` or `TeXZilla.toMathML`. In that case, TeXZilla will throw an exception that you can catch normally. See [this example](http://fred-wang.github.io/TeXZilla/examples/handleParsingError.html) that demonstrates an automatic preview.
 
-You can use TeXZilla in a commonJS program:
+### Extracting the original TeX source
 
-      var TeXZilla = require("./TeXZilla");
-      console.log(TeXZilla.toMathMLString("\\sqrt{\\frac{x}{2}+y}"));
+The TeXZilla converter will save the TeX source in a [semantics annotation](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/semantics). You can retrieve it using `TeXZilla.getTeXSource`. See [this example](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html) to show the TeX source when the user double clicks on a MathML equation. Note that other tools may access this TeX source such as the [MathML copy](https://addons.mozilla.org/en-US/firefox/addon/mathml-copy/) add-on.
 
-or from a Web page:
-
-      <script type="text/javascript" src="TeXZilla-min.js"></script>
-      ...
-      var MathMLElement = TeXZilla.toMathML("\\sqrt{\\frac{x}{2}+y}");
-
-### Inline TeX expressions in your Web page
+### Parsing TeX expressions in your Web page
 
 This simple script will convert the TeX content of all the `<span>` and `<div>` elements with `class="tex"` into inline and display MathML equations:
 
@@ -87,7 +94,7 @@ To use it, just do
       ... <div class="tex">∑_{n=1}^{+∞} \frac{1}{n^2} = \frac{π^2}{6}</div> ...
       ... <span class="tex">\frac{\sqrt{x_1}}{3} + y^2</span>...
 
-Note that as any normal HTML document, the special characters < and & must be escaped (&amp;lt; and &amp;amp;)
+Note that as any normal HTML document, the special characters < and & must be escaped (&amp;lt; and &amp;amp;). See [this example](http://fred-wang.github.io/TeXZilla/examples/convertClientSide.html).
 
 ### Web Components Custom Element
 
