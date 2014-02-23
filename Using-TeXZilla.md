@@ -1,4 +1,4 @@
-### Usage in a CommonJS program or Web page
+### Basic usage in a CommonJS program or Web page
 
 You can use TeXZilla the standard way in any Javascript program. For example in a commonJS program, to convert a TeX source into a MathML source:
 
