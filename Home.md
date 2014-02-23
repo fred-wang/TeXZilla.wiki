@@ -1,9 +1,10 @@
 ### Using TeXZilla
 
 * [Usage in a CommonJS program or Web page](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-in-a-commonjs-program-or-web-page)
+* [Setting the DOM Parser](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-setting-the-dom-parser)
+* [Handling Parsing Errors](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-handling-parsing-error)
+* [Extracting the original TeX source](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-extracting-the-original-tex-source)
 * [Parsing TeX expressions in your Web Page](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-parsing-tex-expressions-in-your-web-page)
-* [Web Component Custom Elements](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-web-components-custom-element)
-* [Show More](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla)
 
 ### Public API
 
