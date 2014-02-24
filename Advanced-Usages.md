@@ -26,7 +26,7 @@ into MathML. See [this example](http://fred-wang.github.io/x-tex/demo/).
 
 ### Using TeXZilla as a Web Server
 
-You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a Web Server. This is still experimental. For example
+You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a Web Server. This is still experimental and only works with phantomjs and slimerjs. For example
 
     $ slimerjs TeXZilla.js webserver 7777
     Web server started on http://localhost:7777
