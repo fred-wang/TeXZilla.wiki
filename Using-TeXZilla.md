@@ -13,14 +13,15 @@ Or in a Web Page, to convert a TeX source into a MathML DOM element:
 
 ### Usage from the command line
 
-It is also possible to use TeXZilla from the command line, using your favorite commonJS program (we use [slimerjs](http://slimerjs.org/) here).
+It is also possible to use TeXZilla from the command line, using your favorite commonJS program (at the moment we only tested with [slimerjs](http://slimerjs.org/)).
 
     slimerjs TeXZilla.js parser aTeX [aDisplay] [aRTL] [aThrowExceptionOnError]
       Print TeXZilla.toMathMLString(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
       The interpretation of arguments and the default values are the same.
 
     slimerjs TeXZilla.js webserver [port]
-      TODO
+      Start a Web server on the specified port (default:3141)
+      See the TeXZilla wiki for details.
 
     cat input | slimerjs TeXZilla.js stream > output
       TODO
@@ -30,7 +31,7 @@ For example
     $ slimerjs TeXZilla.js parser "a^2+b^2=c^2" true
     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="TeX">a^2+b^2=c^2</annotation></semantics></math>
 
-The stream and webserver options are [not implemented yet](https://github.com/fred-wang/TeXZilla/issues/7).
+The stream option is [not implemented yet](https://github.com/fred-wang/TeXZilla/issues/7) and the web server option is still experimental.
 
 ### Specifying display and RTL modes
 
