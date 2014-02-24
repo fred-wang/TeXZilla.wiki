@@ -27,6 +27,8 @@
 * [TeXZilla CKeditor plugin](https://github.com/r-gaia-cs/CKEditor-TeXZilla/)
 * [See complete list](https://github.com/fred-wang/TeXZilla/wiki/Applications--and-Web-pages-using-TeXZilla)
 
-### Compatibility Notes
+### TeXZilla syntax
 
-See [Compatibility Notes](https://github.com/fred-wang/TeXZilla/wiki/Compatibility-Notes)
+TeXZilla uses a [context-free grammar](https://raw.github.com/fred-wang/TeXZilla/master/TeXZilla.jison) based on the one of [itex2MML](http://golem.ph.utexas.edu/~distler/blog/itex2MMLcommands.html), which itself inspired from AMS LaTeX. For now, we refer to the itex2MML documentation. TODO: we should give more details here when TeXZilla 1.0 is released!
+
+See also [Compatibility Notes](https://github.com/fred-wang/TeXZilla/wiki/Compatibility-Notes)
