@@ -11,6 +11,27 @@ Or in a Web Page, to convert a TeX source into a MathML DOM element:
       ...
       var MathMLElement = TeXZilla.toMathML("\\sqrt{\\frac{x}{2}+y}");
 
+### Usage from the command line
+
+It is also possible to use TeXZilla from the command line, using your favorite commonJS program (we use [slimerjs](http://slimerjs.org/) here).
+
+    slimerjs TeXZilla.js parser aTeX [aDisplay] [aRTL] [aThrowExceptionOnError]
+      Print TeXZilla.toMathMLString(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
+      The interpretation of arguments and the default values are the same.
+
+    slimerjs TeXZilla.js webserver [port]
+      TODO
+
+    cat input | slimerjs TeXZilla.js stream > output
+      TODO
+
+For example 
+
+    $ slimerjs TeXZilla.js parser "a^2+b^2=c^2" true
+    <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="TeX">a^2+b^2=c^2</annotation></semantics></math>
+
+The stream and webserver options are [not implemented yet](https://github.com/fred-wang/TeXZilla/issues/7).
+
 ### Specifying display and RTL modes
 
 One can use the MathML display="block" and dir="rtl" attributes on the [&lt;math&gt;](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/math) element to render equations in display and RTL modes respectively. You can pass optional booleans `aDisplay` and `aRTL` to [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml) in order to ask TeXZilla to do that. See the [live demo](http://fred-wang.github.io/TeXZilla/) for how these attributes are handled.
