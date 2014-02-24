@@ -13,7 +13,7 @@ Or in a Web Page, to convert a TeX source into a MathML DOM element:
 
 ### Usage from the command line
 
-It is also possible to use TeXZilla from the command line, using your favorite commonJS program (at the moment we only tested with [slimerjs](http://slimerjs.org/)).
+It is also possible to use TeXZilla from the command line. At the moment this only works with [slimerjs](http://slimerjs.org/) until all commonJS APIs are standardized.
 
     slimerjs TeXZilla.js parser aTeX [aDisplay] [aRTL] [aThrowExceptionOnError]
       Print TeXZilla.toMathMLString(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
