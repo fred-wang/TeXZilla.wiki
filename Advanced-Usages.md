@@ -18,4 +18,20 @@ Note that as any normal HTML document, the special characters < and & must be es
 
 ### Web Components Custom Element
 
-You can also use TeXZilla as an [x-tex](https://github.com/fred-wang/x-tex) tag. See [this example](http://fred-wang.github.io/x-tex/demo/).
+We have created and X-Tag Web Components Custom Element [x-tex](https://github.com/fred-wang/x-tex) that uses TeXZilla to automatically convert expressions like
+
+    <x-tex>x^2 + y</x-tex>
+
+into MathML. See [this example](http://fred-wang.github.io/x-tex/demo/).
+
+### Using TeXZilla as a Web Server
+
+You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a Web Server. This is still experimental. For example
+
+    $ slimerjs TeXZilla.js webserver 7777
+    Web server started on http://localhost:7777
+
+    $ curl -H "Content-Type: application/json" -X POST -d '{"tex":"x+y","display":"true"}' http://localhost:7777
+    {"tex":"x+y","mathml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding=\"TeX\">x+y</annotation></semantics></math>","exception":null}    
+
+    $ curl "http://localhost:7777/?tex=x+y&rtl=true"{"tex":"x+y","mathml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\" dir=\"rtl\"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding=\"TeX\">x+y</annotation></semantics></math>","exception":null}
