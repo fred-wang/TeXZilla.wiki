@@ -1,6 +1,7 @@
 ### Using TeXZilla
 
 * [Usage in a CommonJS program or Web page](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-basic-usage-in-a-commonjs-program-or-web-page)
+* [Usage from the command line](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line)
 * [Specifying display and RTL modes](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-specifying-display-and-rtl-modes)
 * [Handling Parsing Errors](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-handling-parsing-error)
 * [Extracting the original TeX source](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-extracting-the-original-tex-source)
@@ -18,7 +19,6 @@
 * [Show the TeX source when the user double clicks on a MathML expression](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-show-the-tex-source-when-the-user-double-clicks-on-a-mathml-expression)
 * [Parsing TeX expressions in your Web page](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-parsing-tex-expressions-in-your-web-page)
 * [Using TeXZilla as an &lt;x-tex&gt; tag](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-web-components-custom-element)
-* TODO: [Use TeXZilla from command line as a Stream Filter or Web Server?](https://github.com/fred-wang/TeXZilla/issues/7)
 
 ### Applications and Web pages using TeXZilla
 
