@@ -22,7 +22,7 @@ We have created and X-Tag Web Components Custom Element [x-tex](https://github.c
 
     <x-tex>x^2 + y</x-tex>
 
-into MathML. See [this example](http://fred-wang.github.io/x-tex/demo/).
+into MathML. You can set `display` and `dir` attributes on that element via Javascript and they will be transmitted on the internal MathML node. The element has a source member with the internal TeX source that you can set with e.g. `xTeXElement.source = "\\frac{a}{b}";`. See [this example](http://fred-wang.github.io/x-tex/demo/).
 
 ### Using TeXZilla as a Web Server
 
