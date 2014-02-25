@@ -26,13 +26,19 @@ into MathML. See [this example](http://fred-wang.github.io/x-tex/demo/).
 
 ### Using TeXZilla as a Web Server
 
-You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a Web Server. This is still experimental and only works with phantomjs and slimerjs. For example
+You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a Web Server. For example
 
     $ slimerjs TeXZilla.js webserver 7777
     Web server started on http://localhost:7777
 
+will run a server on port 7777. This server will listen HTTP requests and send replies in JSON format. You can sent POST request with parameters in JSON data
+
     $ curl -H "Content-Type: application/json" -X POST -d '{"tex":"x+y","display":"true"}' http://localhost:7777
     {"tex":"x+y","mathml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding=\"TeX\">x+y</annotation></semantics></math>","exception":null}    
 
+or GET request with parameters in the query strings:
+
     $ curl "http://localhost:7777/?tex=x+y&rtl=true"
     {"tex":"x+y","mathml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\" dir=\"rtl\"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding=\"TeX\">x+y</annotation></semantics></math>","exception":null}
+
+The interpretation of parameters is the same as for the [toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring). The JSON reply will contain a `tex` member with the original source, a `mathml` member with the MathML output returned by `toMathMLString` (if no exceptions are raised) and an `exception` member with the exception raised (if any).
