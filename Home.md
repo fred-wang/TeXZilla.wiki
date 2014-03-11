@@ -1,3 +1,7 @@
+### Installation
+
+Download a [release package](https://github.com/fred-wang/TeXZilla/releases) that contains the js file for use on a Web page, a commonJS program or to execute from the command line. You can also do `npm install texzilla` to install the Node Packaged Module.
+
 ### Using TeXZilla
 
 * [Usage in a CommonJS program or Web page](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-basic-usage-in-a-commonjs-program-or-web-page)
