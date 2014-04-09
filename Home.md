@@ -29,8 +29,8 @@ Download a [release package](https://github.com/fred-wang/TeXZilla/releases) tha
 ### Applications and Web pages using TeXZilla
 
 * [TeXZilla Firefox add-on](https://addons.mozilla.org/en-US/firefox/addon/texzilla/)
-* [TeXZilla FirefoxOS Web app](http://r-gaia-cs.github.io/TeXZilla-webapp/)
-* [TeXZilla CKeditor plugin](https://github.com/r-gaia-cs/CKEditor-TeXZilla/)
+* [TeXZilla FirefoxOS Web app](https://marketplace.firefox.com/app/texzilla-1/), [source code here](http://r-gaia-cs.github.io/TeXZilla-webapp/)
+* [TeXZilla CKeditor plugin](http://ckeditor.com/addon/texzilla), [source code here](https://github.com/r-gaia-cs/CKEditor-TeXZilla/)
 * [See complete list](https://github.com/fred-wang/TeXZilla/wiki/Applications--and-Web-pages-using-TeXZilla)
 
 ### TeXZilla syntax
