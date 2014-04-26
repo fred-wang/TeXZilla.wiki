@@ -1,7 +1,7 @@
 ### Installation
 
 Download a [release package](https://github.com/fred-wang/TeXZilla/releases) that contains the js file for use on a Web page, a commonJS program or to execute from the command line. You can also do `npm install texzilla` to install the Node Packaged Module. If you are using TeXZilla from a Web page, you can also do
-`<script type="text/javascript" src="http://fred-wang.github.io/TeXZilla/TeXZilla-min.js"/>` (latest development version). If you want to build the program from the GitHub repository, please follow the [build instructions](https://github.com/fred-wang/TeXZilla#build-instructions).
+`<script type="text/javascript" src="http://fred-wang.github.io/TeXZilla/TeXZilla-min.js"/>` (latest development version). Note TeXZilla.js is relatively big (~500kb) so it is recommended to use HTTP compression so that it is smaller (~90kb) and thus served faster. This is enabled by default on most Web sites, including GitHub gh-pages. If you want to build the program from the GitHub repository, please follow the [build instructions](https://github.com/fred-wang/TeXZilla#build-instructions).
 
 ### Using TeXZilla
 
