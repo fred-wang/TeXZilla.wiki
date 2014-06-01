@@ -66,4 +66,4 @@ Here is a more complex pipe where programs like `echo`, `markdown`, `TeXZilla` a
 
 ### Inserting mathematical formulas in a canvas
 
-...
+The [toImage](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatoimage) function let you dynamically generate `<img>` elements that can be embedded in a 2D or WebGL canvas. See the [toImage.html](http://fred-wang.github.io/TeXZilla/examples/toImage.html) and the [toImageWebGL.html](http://fred-wang.github.io/TeXZilla/examples/toImageWebGL.html) demos.
