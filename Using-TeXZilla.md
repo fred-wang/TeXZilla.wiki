@@ -37,7 +37,7 @@ For example
     $ slimerjs TeXZilla.js parser "a^2+b^2=c^2" true
     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="TeX">a^2+b^2=c^2</annotation></semantics></math>
 
-See also how to use [TeXZilla as a Web server](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-using-texzilla-as-a-web-server). The stream filter mode [does not work in slimerjs yet](https://github.com/fred-wang/TeXZilla/issues/35).
+See also how to use [TeXZilla as a Web server](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-using-texzilla-as-a-web-server) or [TeXZilla as a Stream Filter](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#using-texzilla-as-a-stream-filter). The stream filter mode [does not work in slimerjs yet](https://github.com/fred-wang/TeXZilla/issues/35).
 
 ### Specifying display and RTL modes
 
