@@ -18,7 +18,7 @@ Note that as any normal HTML document, the special characters < and & must be es
 
 Alternatively, it is possible to use [filterElement](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillafilterelement) to parse TeX expressions in a given DOM element like `<p>blah blah $x^2$ blah blah $$x^2$$</p>`. See [this example](http://fred-wang.github.io/TeXZilla/examples/convertClientSideDelimiters.html).
 
-In any cases, appending many new DOM subtrees is a slow operation and the MathML won't appear in search results or blog feeds so it is strongly recommended to process the static TeX strings before publishing your Web page (either locally or server-side) using the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#usage-from-the-command-line). Also, when the TeX string may be written by your visitors (e.g. blog comments) you should, for security reasons, enable [the safe mode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetsafemode).
+In any cases, appending many new DOM subtrees is a slow operation and the MathML won't appear in search results or blog feeds so it is strongly recommended to process the static TeX strings before publishing your Web page (either locally or server-side) using the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#usage-from-the-command-line) and to reduce as much as possible the number of elements to process client-side. Also, when the TeX string may be written by your visitors (e.g. blog comments) you should, for security reasons, enable [the safe mode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetsafemode).
 
 ### Web Components Custom Element
 
@@ -46,3 +46,8 @@ or GET request with parameters in the query strings:
     {"tex":"x+y","mathml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\" dir=\"rtl\"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding=\"TeX\">x+y</annotation></semantics></math>","exception":null}
 
 The interpretation of parameters is the same as for the [toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring). The JSON reply will contain a `tex` member with the original source, a `mathml` member with the MathML output returned by `toMathMLString` (if no exceptions are raised) and an `exception` member with the exception raised (if any).
+
+### Using TeXZilla as a Stream Filter
+
+You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a Stream Filter. For example
+   ...
