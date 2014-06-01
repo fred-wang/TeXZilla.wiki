@@ -5,5 +5,5 @@ Below are some applications and Web pages using TeXZilla. Feel free to add your 
 * [TeXZilla FirefoxOS Web app](https://marketplace.firefox.com/app/texzilla-1/), [source code here](http://r-gaia-cs.github.io/TeXZilla-webapp/)
 * [TeXZilla CKeditor plugin](http://ckeditor.com/addon/texzilla), [source code here](https://github.com/r-gaia-cs/CKEditor-TeXZilla/)
 * [Kuma](https://github.com/mozilla/kuma/), the software that powered [MDN](https://developer.mozilla.org/)
-* [Thunderbird >= 31](https://www.mozilla.org/thunderbird/)
-* [Seamonkey >= 2.28](https://www.mozilla.org/seamonkey/)
+* [Thunderbird](https://www.mozilla.org/thunderbird/) since version 31.
+* [Seamonkey](http://www.seamonkey-project.org/) since version 2.28.
