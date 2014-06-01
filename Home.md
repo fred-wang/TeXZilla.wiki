@@ -16,8 +16,13 @@ Download a [release package](https://github.com/fred-wang/TeXZilla/releases) tha
 
 * [toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring)
 * [toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml)
+* [toImage](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillatoimage)
+* [filterString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillafilterstring)
+* [filterElement](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillafilterelement)
 * [getTeXSource](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-gettexsource)
 * [setDOMParser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser)
+* [setSafeMode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetsafemode)
+* [setItexIdentifierMode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetitexidentifiermode)
 
 ### Advanced Usages
 
