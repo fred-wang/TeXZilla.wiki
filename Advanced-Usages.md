@@ -49,7 +49,15 @@ The interpretation of parameters is the same as for the [toMathMLString](https:/
 
 ### Using TeXZilla as a Stream Filter
 
-You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a Stream Filter. For example here is a pipe with `echo`, `markdown`, `TeXZilla` and `sed` to generate a HTML document:
+You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a stream filter. This is typically used to convert a HTML document with embedded TeX fragments into a HTML document with MathML equations with a command like `cat foo-tex.html | phantomjs TeXZilla.js streamfilter > foo-mathml.html`. The goal is to mimic itex2MML behavior:
+
+      $ echo "$ x^2 + y^2 $" | phantomjs TeXZilla.js streamfilter
+      <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="TeX"> x^2 + y^2 </annotation></semantics></math>
+
+      $ echo "$ x^2 + y^2$" | itex2MML
+      <math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><semantics><mrow><msup><mi>x</mi> <mn>2</mn></msup><mo>+</mo><msup><mi>y</mi> <mn>2</mn></msup></mrow><annotation encoding='application/x-tex'> x^2 + y^2</annotation></semantics></math>
+
+Here is a more complex pipe where programs like `echo`, `markdown`, `TeXZilla` and `sed` are used to generate a HTML document:
 
         echo "This is a **Markdown** document with a *math formula*: $ z = \\sqrt{x^2 + y^2} $" | markdown | nodejs TeXZilla.js streamfilter | sed '1s/^/\n<!-- HTML5 document -->\n/'
       
