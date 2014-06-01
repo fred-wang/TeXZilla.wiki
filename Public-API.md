@@ -21,11 +21,15 @@
 
    This requires TeXZilla >= 0.9.7.
 
-## TeXZilla.filterString = function(aString, aThrowExceptionOnError)
+## TeXZilla.filterString
+
+     TeXZilla.filterString = function(aString, aThrowExceptionOnError)
 
    This requires TeXZilla >= 0.9.7.
 
-## TeXZilla.filterElement = function(aElement, aThrowExceptionOnError)
+## TeXZilla.filterElement
+
+     TeXZilla.filterElement = function(aElement, aThrowExceptionOnError)
 
    This requires TeXZilla >= 0.9.7.
 
