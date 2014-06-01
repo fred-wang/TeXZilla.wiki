@@ -77,9 +77,10 @@ By default, TeXZilla will return parsing errors in an [merror](https://developer
 
 The TeXZilla converter will save the TeX source in a [semantics annotation](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/semantics). You can retrieve it using [TeXZilla.getTeXSource](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillagettexsource). For example this simple [TeXZilla-show-source.js](http://fred-wang.github.io/TeXZilla/examples/TeXZilla-show-source.js) script will show the TeX source when the user double clicks on a MathML equation. See [this example](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html). Note that other tools may access this TeX source such as the [MathML copy](https://addons.mozilla.org/en-US/firefox/addon/mathml-copy/) add-on.
 
-### Setting the DOM Parser
+### Setting the DOM Parser and XML serializer
 
-  Some TeXZilla functions require a DOM Parser. If `new DOMParser()` does not work in your Javascript program, you must set the DOM parser by hand using the [setDOMParser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser) function. For example using Mozilla's XPCOM interface:
+  Some TeXZilla functions require a DOM Parser and XML serializer. If `new DOMParser()` or `new XMLSerializer()` does not work in your Javascript program, you must set the DOM parser / XML Serializer by hand using the [setDOMParser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser) and
+[setXMLSerializer](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetxmlserializer) function. For example using Mozilla's XPCOM interface:
 
       TeXZilla.setDOMParser(Components.
                             classes["@mozilla.org/xmlextras/domparser;1"].

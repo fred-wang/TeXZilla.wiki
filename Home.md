@@ -14,7 +14,7 @@ If you want to use the latest development version, you can just link to `http://
 * [Specifying display and RTL modes](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-specifying-display-and-rtl-modes)
 * [Handling Parsing Errors](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-handling-parsing-error)
 * [Extracting the original TeX source](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-extracting-the-original-tex-source)
-* [Setting the DOM Parser](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-setting-the-dom-parser)
+* [Setting the DOM Parser and XMLSerializer](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-setting-the-dom-parser-and-xml-serializer)
 * [Advanced Parsing Modes](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-advanced-parsing-modes)
 
 ### Public API

@@ -20,21 +20,28 @@
      TeXZilla.toImage = function(aTeX, aRTL, aRoundToPowerOfTwo, aSize, aDocument)
 
    This function converts the TeX string aTeX into a display MathML element
-   which is then inserted in the HTML document aDocument
-   (this parameter is optional and defaults to `window.document`) for measuring.
-   Then this MathML element is embedded into a SVG
-   element via the `<foreignObject>` element, serialized as a base64 string
-   which is in turn used as the `src` attribute value of  `<img>` element.
-   The function returns the `<img>` element. The optional boolean parameter aRTL
+   which is measured by temporarily inserting it into a HTML document.
+   The MathML element is measured and moved from the HTML document to 
+   a SVG document. This SVG document is in turn serialized as a base64 string
+   which is finally used as the `src` attribute value of an `<img>` element.
+   The function returns that `<img>` element.
+
+   The optional boolean parameter aRTL
    indicates the directionality of the MathML element. The optional boolean
    parameter aRoundToPowerOfTwo indicates whether the size of the images
    should be rounded to a power of two and is useful
-   [for use in a WebGL context](https://developer.mozilla.org/en-US/docs/Web/WebGL/Using_textures_in_WebGL). Finally aSize indicates the font-size in pixels
-   of the MathML element and defaults to `64px`.
+   [for use in a WebGL context](https://developer.mozilla.org/en-US/docs/Web/WebGL/Using_textures_in_WebGL). The optional parameter
+   aSize indicates the font-size in pixels of the MathML element and defaults
+   to `64px`. Finally, the optional parameter aDocument indicates the host HTML
+   document to use for the measuring step and defaults to `window.document`.
 
-   This requires to have a DOMParser API available (see
-   [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below) and a HTML
-   document to get the size of the mathematical formula.
+   This requires to have a DOMParser and XMLSerializer API available (see
+   [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) and
+   [TeXZilla.setXMLSerializer](#wiki-texzillasetxmlserializer) below).
+   Because of the measuring step and because the size of the MathML element is
+   context dependent, this function is really likely to only work in the a Web
+   browser context, typically to generate dynamic mathematical formulas in
+   2D or WebGL canvas.
 
    This requires TeXZilla >= 0.9.7.
 
@@ -74,9 +81,20 @@
 
       TeXZilla.setDOMParser = function(aDOMParser)
 
-  sets TeXZilla's DOMParser to the DOMParser instance aDOMParser. Note that
-  TeXZilla tries to automatically initialized its DOMParser to `new DOMParser()`
-  and otherwise leave it null.
+  sets TeXZilla's DOMParser to the aDOMParser object implementing the
+  [DOMParser interface](http://domparsing.spec.whatwg.org/#the-domparser-interface). Note that
+  TeXZilla tries to automatically initialize its DOMParser to `new DOMParser()`
+  and otherwise create a dummy instance throwing exception when used.
+
+## TeXZilla.setXMLSerializer
+
+      TeXZilla.setXMLSerializer = function(aXMLSerializer)
+
+  sets TeXZilla's XMLSerializer to the aXMLSerializer object implementing the
+  [XMLSerializer interface](http://domparsing.spec.whatwg.org/#xmlserializer). Note that
+  TeXZilla tries to automatically initialize its XMLSerializer to `new XMLSerializer()` and otherwise create a dummy instance throwing exception when used.
+
+  This requires TeXZilla >= 0.9.7.
 
 ## TeXZilla.setSafeMode
 
