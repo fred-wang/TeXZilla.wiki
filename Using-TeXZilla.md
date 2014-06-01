@@ -15,22 +15,22 @@ Or in a Web Page, to convert a TeX source into a MathML DOM element:
 
 It is also possible to use TeXZilla from the command line. At the moment this is not guaranteed to work with all commonJS programs, for lack of [standard commonJS APIs](http://wiki.commonjs.org/wiki/CommonJS). The interface has been tested with [slimerjs](http://slimerjs.org/), [phantomjs](http://phantomjs.org/) and [nodejs](http://nodejs.org/).
 
-  commonjs TeXZilla.js [help]
-    Print this help message.
+    commonjs TeXZilla.js [help]
+      Print this help message.
 
-  commonjs TeXZilla.js parser aTeX [aDisplay] [aRTL] [aThrowExceptionOnError]
-    Print TeXZilla.toMathMLString(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
-    The interpretation of arguments and the default values are the same.
+    commonjs TeXZilla.js parser aTeX [aDisplay] [aRTL] [aThrowExceptionOnError]
+      Print TeXZilla.toMathMLString(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
+      The interpretation of arguments and the default values are the same.
 
-  commonjs TeXZilla.js webserver [port]
-    Start a Web server on the specified port (default:3141)
-    See the TeXZilla wiki for details.
+    commonjs TeXZilla.js webserver [port]
+      Start a Web server on the specified port (default:3141)
+      See the TeXZilla wiki for details.
 
-  cat input | commonjs TeXZilla.js streamfilter > output
-    Make TeXZilla behaves as a stream filter. The TeX fragments are
-    converted into MathML.
+    cat input | commonjs TeXZilla.js streamfilter > output
+      Make TeXZilla behaves as a stream filter. The TeX fragments are
+      converted into MathML.
 
-    where commonjs is slimerjs, nodejs or phantomjs.
+      where commonjs is slimerjs, nodejs or phantomjs.
 
 For example 
 
