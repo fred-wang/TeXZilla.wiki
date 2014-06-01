@@ -26,6 +26,7 @@ If you want to use the latest development version, you can just link to `http://
 * [filterElement](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillafilterelement)
 * [getTeXSource](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-gettexsource)
 * [setDOMParser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser)
+* [setXMLSerializer](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetxmlserializer)
 * [setSafeMode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetsafemode)
 * [setItexIdentifierMode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetitexidentifiermode)
 
