@@ -1,6 +1,6 @@
 ### Show the TeX source when the user double clicks on a MathML expression
 
-This simple [TeXZilla-show-source.js](http://fred-wang.github.io/TeXZilla/examples/TeXZilla-show-source.js) script will show the TeX source when the user double clicks on a MathML equation. See [this example](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html). Note that you really don't need the TeXZilla parser to do that and can only copy the `getTeXSourceInternal` function (see https://github.com/fred-wang/TeXZilla/blob/master/TeXZilla.jison).
+This simple [TeXZilla-show-source.js](http://fred-wang.github.io/TeXZilla/examples/TeXZilla-show-source.js) script will show the TeX source when the user double clicks on a MathML equation. See [this example](http://fred-wang.github.io/TeXZilla/examples/getTeXSource.html). Note that you really don't need the TeXZilla parser to do that and can only copy the `getTeXSourceInternal` function (see https://github.com/fred-wang/TeXZilla/blob/master/TeXZilla.jison). Firefox users might want to consider installing the [MathML-copy add-on](https://addons.mozilla.org/en-US/firefox/addon/mathml-copy/).
 
 ### Parsing TeX expressions in your Web page
 
@@ -15,6 +15,10 @@ This simple [TeXZilla-parse.js](http://fred-wang.github.io/TeXZilla/examples/TeX
       ... <span class="tex">\frac{\sqrt{x_1}}{3} + y^2</span>...
 
 Note that as any normal HTML document, the special characters < and & must be escaped (&amp;lt; and &amp;amp;). See [this example](http://fred-wang.github.io/TeXZilla/examples/convertClientSide.html).
+
+Alternatively, it is possible to use [filterElement](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillafilterelement) to parse TeX expressions in a given DOM element like `<p>blah blah $x^2$ blah blah $$x^2$$</p>`. See [this example](http://fred-wang.github.io/TeXZilla/examples/convertClientSideDelimiters.html).
+
+In any cases, appending many new DOM subtrees is a slow operation and the MathML won't appear in search results or blog feeds so it is strongly recommended to process the static TeX strings before publishing your Web page (either locally or server-side) using the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#usage-from-the-command-line). Also, when the TeX string may be written by your visitors (e.g. blog comments) you should, for security reasons, enable [the safe mode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetsafemode).
 
 ### Web Components Custom Element
 
