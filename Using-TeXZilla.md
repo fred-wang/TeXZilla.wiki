@@ -41,7 +41,7 @@ See also how to use [TeXZilla as a Web server](https://github.com/fred-wang/TeXZ
 
 ### Specifying display and RTL modes
 
-One can use the MathML display="block" and dir="rtl" attributes on the [&lt;math&gt;](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/math) element to render equations in display and RTL modes respectively. You can pass optional booleans `aDisplay` and `aRTL` to [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml) in order to ask TeXZilla to do that. See the [live demo](http://fred-wang.github.io/TeXZilla/) for how these attributes are handled.
+One can use the MathML `display="block"` and `dir="rtl"` attributes on the [&lt;math&gt;](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/math) element to render equations in display and RTL modes respectively. You can pass optional booleans `aDisplay` and `aRTL` to [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml) in order to ask TeXZilla to do that. See the [live demo](http://fred-wang.github.io/TeXZilla/) for how these attributes are handled.
 
 ### Handling Parsing Error
 
