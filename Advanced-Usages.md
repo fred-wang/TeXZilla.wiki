@@ -35,7 +35,7 @@ You can use the [command line interface](https://github.com/fred-wang/TeXZilla/w
     $ slimerjs TeXZilla.js webserver 7777
     Web server started on http://localhost:7777
 
-will run a server on port 7777. This server will listen HTTP requests and send replies in JSON format. You can sent POST request with parameters in JSON data
+will run a server on port 7777. The `commonJS TeXZilla.js webserver` command accepts two more optional boolean arguments (`safe`, `itexId`) to specify [advanced parsing modes](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#advanced-parsing-modes). This server will listen HTTP requests and send replies in JSON format. You can sent POST request with parameters in JSON data
 
     $ curl -H "Content-Type: application/json" -X POST -d '{"tex":"x+y","display":"true"}' http://localhost:7777
     {"tex":"x+y","mathml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding=\"TeX\">x+y</annotation></semantics></math>","exception":null}    
@@ -49,13 +49,13 @@ The interpretation of parameters is the same as for the [toMathMLString](https:/
 
 ### Using TeXZilla as a Stream Filter
 
-You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a stream filter. This is typically used to convert a HTML document with embedded TeX fragments into a HTML document with MathML equations with a command like `cat foo-tex.html | phantomjs TeXZilla.js streamfilter > foo-mathml.html`. The goal is to mimic itex2MML behavior:
+You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a stream filter. This is typically used to convert a HTML document with embedded TeX fragments into a HTML document with MathML equations with a command like `cat foo-tex.html | phantomjs TeXZilla.js streamfilter > foo-mathml.html`. The `commonJS TeXZilla.js streamfilter` command accepts two more optional boolean arguments (`safe`, `itexId`) to specify [advanced parsing modes](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#advanced-parsing-modes). For example, if you wish to mimic itex2MML behavior:
 
-      $ echo "$ x^2 + y^2 $" | phantomjs TeXZilla.js streamfilter
-      <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="TeX"> x^2 + y^2 </annotation></semantics></math>
-
-      $ echo "$ x^2 + y^2$" | itex2MML
-      <math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><semantics><mrow><msup><mi>x</mi> <mn>2</mn></msup><mo>+</mo><msup><mi>y</mi> <mn>2</mn></msup></mrow><annotation encoding='application/x-tex'> x^2 + y^2</annotation></semantics></math>
+      $ echo "$ sin^2 x + cos^2 x = 1 $" | itex2MML
+      <math xmlns='http://www.w3.org/1998/Math/MathML' display='inline'><semantics><mrow><msup><mi>sin</mi> <mn>2</mn></msup><mi>x</mi><mo>+</mo><msup><mi>cos</mi> <mn>2</mn></msup><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding='application/x-tex'> sin^2 x + cos^2 x = 1 </annotation></semantics></math>
+      
+      $ echo "$ sin^2 x + cos^2 x = 1 $" | phantomjs TeXZilla.js streamfilter false true 
+      <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>sin</mi><mn>2</mn></msup><mi>x</mi><mo>+</mo><msup><mi>cos</mi><mn>2</mn></msup><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="TeX"> sin^2 x + cos^2 x = 1 </annotation></semantics></math>
 
 Here is a more complex pipe where programs like `echo`, `markdown`, `TeXZilla` and `sed` are used to generate a HTML document:
 
