@@ -52,6 +52,6 @@ The interpretation of parameters is the same as for the [toMathMLString](https:/
 You can use the [command line interface](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line) to use TeXZilla as a Stream Filter. For example
    ...
 
-### Inserting TeXZilla in a canvas
+### Inserting mathematical formulas in a canvas
 
 ...

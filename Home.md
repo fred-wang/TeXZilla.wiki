@@ -35,7 +35,7 @@ If you want to use the latest development version, you can just link to `http://
 * [Parsing TeX expressions in your Web page](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-parsing-tex-expressions-in-your-web-page)
 * [Using TeXZilla as an &lt;x-tex&gt; tag](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-web-components-custom-element)
 * [Using TeXZilla as a Web server](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-using-texzilla-as-a-web-server)
-* [Using TeXZilla as a stream filter](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#using-texzilla-as-a-web-server)
+* [Using TeXZilla as a stream filter](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#using-texzilla-as-a-stream-filter)
 
 ### Applications and Web pages using TeXZilla
 
