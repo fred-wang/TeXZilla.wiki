@@ -4,8 +4,8 @@
 
   converts the TeX string aTeX into a MathML source. The optional boolean
   aDisplay and aRTL indicates whether the MathML output should be in display
-  mode and in RTL direction respectively. An optional boolean aThrowExceptionOnError
-  was introduced in TeXZilla 0.9.3 and indicates whether TeXZilla should throw an
+  mode and in RTL direction respectively. The optional boolean
+  aThrowExceptionOnError indicates whether TeXZilla should throw an
   exception when parsing fails.
 
 ## TeXZilla.toMathML
@@ -19,18 +19,46 @@
 
      TeXZilla.toImage = function(aTeX, aRTL, aRoundToPowerOfTwo, aSize, aDocument)
 
+   This function converts the TeX string aTeX into a display MathML element
+   which is then inserted in the HTML document aDocument
+   (this parameter is optional and defaults to `window.document`) for measuring.
+   Then this MathML element is embedded into a SVG
+   element via the `<foreignObject>` element, serialized as a base64 string
+   which is in turn used as the `src` attribute value of  `<img>` element.
+   The function returns the `<img>` element. The optional boolean parameter aRTL
+   indicates the directionality of the MathML element. The optional boolean
+   parameter aRoundToPowerOfTwo indicates whether the size of the images
+   should be rounded to a power of two and is useful
+   [for use in a WebGL context](https://developer.mozilla.org/en-US/docs/Web/WebGL/Using_textures_in_WebGL). Finally aSize indicates the font-size in pixels
+   of the MathML element and defaults to `64px`.
+
+   This requires to have a DOMParser API available (see
+   [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below) and a HTML
+   document to get the size of the mathematical formula.
+
    This requires TeXZilla >= 0.9.7.
 
 ## TeXZilla.filterString
 
      TeXZilla.filterString = function(aString, aThrowExceptionOnError)
 
-   This requires TeXZilla >= 0.9.7.
+  applies the [stream filter](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#advanced-conversion-methods) to aString and returns the output string.
+  The optional boolean aThrowExceptionOnError indicates whether TeXZilla should
+  throw an exception when parsing fails.
+
+  This requires TeXZilla >= 0.9.7.
 
 ## TeXZilla.filterElement
 
      TeXZilla.filterElement = function(aElement, aThrowExceptionOnError)
 
+  applies the [stream filter](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#advanced-conversion-methods) to each text node inside descendant
+  elements of aElement.
+  The optional boolean aThrowExceptionOnError indicates whether TeXZilla should
+  throw an exception when parsing fails.
+
+   This requires to have a DOMParser API available (see
+   [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below).
    This requires TeXZilla >= 0.9.7.
 
 ## TeXZilla.getTeXSource

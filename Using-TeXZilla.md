@@ -3,7 +3,7 @@
 The main feature of TeXZilla is to convert a TeX expression into MathML
 as a string (source code) via
 [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillatomathmlstring)
-or an element (DOM tree) via
+or as an element (DOM tree) via
 [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillatomathml).
 
 You can use TeXZilla the standard way in any Javascript program. For example in a commonJS program, to convert a TeX source into a MathML source:
@@ -18,6 +18,8 @@ Or in a Web Page, to convert a TeX source into a MathML DOM element:
       var MathMLElement = TeXZilla.toMathML("\\sqrt{\\frac{x}{2}+y}");
 
 ### Usage from the command line
+
+Note: the stream filter mode requires TeXZilla >= 0.9.7 and [does not work in slimerjs yet](https://github.com/fred-wang/TeXZilla/issues/35).
 
 It is also possible to use TeXZilla from the command line. At the moment this is not guaranteed to work with all commonJS programs, for lack of [standard commonJS APIs](http://wiki.commonjs.org/wiki/CommonJS). The interface has been tested with [slimerjs](http://slimerjs.org/), [phantomjs](http://phantomjs.org/) and [nodejs](http://nodejs.org/).
 
@@ -43,23 +45,25 @@ For example
     $ slimerjs TeXZilla.js parser "a^2+b^2=c^2" true
     <math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="TeX">a^2+b^2=c^2</annotation></semantics></math>
 
-See also how to use [TeXZilla as a Web server](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-using-texzilla-as-a-web-server) or [TeXZilla as a Stream Filter](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#using-texzilla-as-a-stream-filter). The stream filter mode requires TeXZilla >= 0.9.7 and [does not work in slimerjs yet](https://github.com/fred-wang/TeXZilla/issues/35).
+See also how to use [TeXZilla as a Web server](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-using-texzilla-as-a-web-server) or [TeXZilla as a Stream Filter](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#using-texzilla-as-a-stream-filter).
 
 ### Advanced conversion methods
 
-This requires TeXZilla >= 0.9.7.
+Note: this requires TeXZilla >= 0.9.7.
 
-It is possible to filter a string or element
-to convert the TeX expressions delimited by the classical
-`$ ... $, $$ ... $$, \( ... \) \[ ... \]` into MathML. Outside TeX expressions,
-you can escape dollars and backslashes using the syntax `\$` and `\\`.
+It is possible apply a stream filter to
+convert the TeX expressions delimited by the classical
+`$ ... $, $$ ... $$, \( ... \) \[ ... \]` into inline or display MathML.
+Outside TeX expressions,
+you can escape dollars and backslashes using the commands `\$` and `\\`.
 See [TeXZilla.filterString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillafilterstring) and [TeXZilla.filterElement](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillafilterelement).
 
-It is also possible to convert a TeX source into an `<img>` element. The image
+It is also possible to convert a TeX source into an `<img>` element using
+the [TeXZilla.toImage](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillatoimage) method. The image
 contains a [base64](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Base64_encoding_and_decoding)
 representation of an SVG image with the MathML output
 embedded via a `<foreignObject>`. This is useful to dynamically insert
-mathematical equations in a 2D or 3D canvas.
+[mathematical equations in a 2D or 3D canvas](https://github.com/fred-wang/TeXZilla/wiki/Public-API#inserting-mathematical-formulas-in-a-canvas].
 
 ### Specifying display and RTL modes
 
@@ -89,6 +93,10 @@ The TeXZilla converter will save the TeX source in a [semantics annotation](http
 
 ### Advanced Parsing Modes
 
-This requires TeXZilla >= 0.9.7.
+Note: this requires TeXZilla >= 0.9.7.
 
-...
+  TeXZilla has some special modes that can be enabled to modify its parsing
+behavior. For example in the [safe mode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetsafemode) will forbid the links and other
+MathML output that could be used for XSS injections. The
+[itex identifier mode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetitexidentifiermode) forces TeXZilla to treat sequences of letters as
+one MathML `<mi>` token, to align with itex's behavior.
