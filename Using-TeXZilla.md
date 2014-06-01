@@ -30,13 +30,14 @@ It is also possible to use TeXZilla from the command line. At the moment this is
       Print TeXZilla.toMathMLString(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
       The interpretation of arguments and the default values are the same.
 
-    commonjs TeXZilla.js webserver [port]
+    commonjs TeXZilla.js webserver [port] [safe] [itexId]
       Start a Web server on the specified port (default:3141)
       See the TeXZilla wiki for details.
 
-    cat input | commonjs TeXZilla.js streamfilter > output
+    cat input | commonjs TeXZilla.js streamfilter [safe] [itexId] > output
       Make TeXZilla behaves as a stream filter. The TeX fragments are
       converted into MathML.
+      See the TeXZilla wiki for details.
 
       where commonjs is slimerjs, nodejs or phantomjs.
 
