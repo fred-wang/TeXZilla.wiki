@@ -1,5 +1,11 @@
 ### Basic usage in a CommonJS program or Web page
 
+The main feature of TeXZilla is to convert a TeX expression into MathML
+as a string (source code) via
+[TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillatomathmlstring)
+or an element (DOM tree) via
+[TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillatomathml).
+
 You can use TeXZilla the standard way in any Javascript program. For example in a commonJS program, to convert a TeX source into a MathML source:
 
       var TeXZilla = require("./TeXZilla");
@@ -39,13 +45,29 @@ For example
 
 See also how to use [TeXZilla as a Web server](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-using-texzilla-as-a-web-server) or [TeXZilla as a Stream Filter](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#using-texzilla-as-a-stream-filter). The stream filter mode requires TeXZilla >= 0.9.7 and [does not work in slimerjs yet](https://github.com/fred-wang/TeXZilla/issues/35).
 
+### Advanced conversion methods
+
+This requires TeXZilla >= 0.9.7.
+
+It is possible to filter a string or element
+to convert the TeX expressions delimited by the classical
+`$ ... $, $$ ... $$, \( ... \) \[ ... \]` into MathML. Outside TeX expressions,
+you can escape dollars and backslashes using the syntax `\$` and `\\`.
+See [TeXZilla.filterString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillafilterstring) and [TeXZilla.filterElement](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillafilterelement).
+
+It is also possible to convert a TeX source into an `<img>` element. The image
+contains a [base64](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Base64_encoding_and_decoding)
+representation of an SVG image with the MathML output
+embedded via a `<foreignObject>`. This is useful to dynamically insert
+mathematical equations in a 2D or 3D canvas.
+
 ### Specifying display and RTL modes
 
 One can use the MathML `display="block"` and `dir="rtl"` attributes on the [&lt;math&gt;](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/math) element to render equations in display and RTL modes respectively. You can pass optional booleans `aDisplay` and `aRTL` to [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml) in order to ask TeXZilla to do that. See the [live demo](http://fred-wang.github.io/TeXZilla/) for how these attributes are handled.
 
 ### Handling Parsing Error
 
-By default, TeXZilla will return parsing errors in an [merror](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/merror) element. You can change that behavior by specifying aThrowExceptionOnError = true when calling [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring) or [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml). In that case, TeXZilla will throw an exception that you can catch normally. See [this example](http://fred-wang.github.io/TeXZilla/examples/handleParsingError.html) that demonstrates an automatic preview dealing with parsing failures.
+By default, TeXZilla will return parsing errors in an [merror](https://developer.mozilla.org/en-US/docs/Web/MathML/Element/merror) element. You can change that behavior by specifying `aThrowExceptionOnError = true` when calling [TeXZilla.toMathMLString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathmlstring), [TeXZilla.toMathML](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatomathml), [TeXZilla.filterString](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillafilterstring), [TeXZilla.filterElement](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillaelement) etc. In that case, TeXZilla will throw an exception that you can catch normally. See [this example](http://fred-wang.github.io/TeXZilla/examples/handleParsingError.html) that demonstrates an automatic preview dealing with parsing failures.
 
 ### Extracting the original TeX source
 
@@ -64,3 +86,9 @@ The TeXZilla converter will save the TeX source in a [semantics annotation](http
       var {Cc, Ci} = require("chrome");
       TeXZilla.setDOMParser(Cc["@mozilla.org/xmlextras/domparser;1"].
                             createInstance(Ci.nsIDOMParser));
+
+### Advanced Parsing Modes
+
+This requires TeXZilla >= 0.9.7.
+
+...

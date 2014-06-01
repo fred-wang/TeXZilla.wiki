@@ -7,10 +7,12 @@ Download a [release package](https://github.com/fred-wang/TeXZilla/releases) tha
 
 * [Usage in a CommonJS program or Web page](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-basic-usage-in-a-commonjs-program-or-web-page)
 * [Usage from the command line](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-usage-from-the-command-line)
+* [Advanced conversion methods](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-advanced-conversion-methods)
 * [Specifying display and RTL modes](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-specifying-display-and-rtl-modes)
 * [Handling Parsing Errors](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-handling-parsing-error)
 * [Extracting the original TeX source](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-extracting-the-original-tex-source)
 * [Setting the DOM Parser](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-setting-the-dom-parser)
+* [Advanced Parsing Modes](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#wiki-advanced-parsing-modes)
 
 ### Public API
 
@@ -30,6 +32,7 @@ Download a [release package](https://github.com/fred-wang/TeXZilla/releases) tha
 * [Parsing TeX expressions in your Web page](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-parsing-tex-expressions-in-your-web-page)
 * [Using TeXZilla as an &lt;x-tex&gt; tag](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-web-components-custom-element)
 * [Using TeXZilla as a Web server](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-using-texzilla-as-a-web-server)
+* [Using TeXZilla as a stream filter](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#using-texzilla-as-a-web-server)
 
 ### Applications and Web pages using TeXZilla
 
