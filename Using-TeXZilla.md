@@ -64,7 +64,7 @@ the [TeXZilla.toImage](https://github.com/fred-wang/TeXZilla/wiki/Public-API#tex
 contains a [base64](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Base64_encoding_and_decoding)
 representation of an SVG image with the MathML output
 embedded via a `<foreignObject>`. This is useful to dynamically insert
-[mathematical equations in a 2D or 3D canvas](https://github.com/fred-wang/TeXZilla/wiki/Public-API#inserting-mathematical-formulas-in-a-canvas].
+[mathematical equations in a 2D or 3D canvas](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#inserting-mathematical-formulas-in-a-canvas).
 
 ### Specifying display and RTL modes
 
