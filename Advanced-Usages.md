@@ -35,7 +35,7 @@ You can use the [command line interface](https://github.com/fred-wang/TeXZilla/w
     $ slimerjs TeXZilla.js webserver 7777
     Web server started on http://localhost:7777
 
-will run a server on port 7777. The `commonJS TeXZilla.js webserver` command accepts two more optional boolean arguments (`safe`, `itexId`) to specify [advanced parsing modes](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#advanced-parsing-modes). This server will listen HTTP requests and send replies in JSON format. You can sent POST request with parameters in JSON data
+will run a server on port 7777. The `commonJS TeXZilla.js webserver` command accepts two more optional boolean arguments (`safe`, `itexId`) to specify [advanced parsing modes](https://github.com/fred-wang/TeXZilla/wiki/Using-TeXZilla#advanced-parsing-modes). This server will listen HTTP requests and send replies in JSON format. You can send POST request with parameters in JSON data
 
     $ curl -H "Content-Type: application/json" -X POST -d '{"tex":"x+y","display":"true"}' http://localhost:7777
     {"tex":"x+y","mathml":"<math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"block\"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding=\"TeX\">x+y</annotation></semantics></math>","exception":null}    
