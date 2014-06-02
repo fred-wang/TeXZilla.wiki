@@ -2,7 +2,8 @@
 
       TeXZilla.toMathMLString = function(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
 
-  converts the TeX string aTeX into a MathML source. The optional boolean
+  converts the TeX string aTeX into a MathML source and return the corresponding string.
+. The optional boolean
   aDisplay and aRTL indicates whether the MathML output should be in display
   mode and in RTL direction respectively. The optional boolean
   aThrowExceptionOnError indicates whether TeXZilla should throw an
@@ -19,9 +20,9 @@
 
      TeXZilla.toImage = function(aTeX, aRTL, aRoundToPowerOfTwo, aSize, aDocument)
 
-   This function converts the TeX string aTeX into a display MathML element
-   which is measured by temporarily inserting it into a HTML document.
-   The MathML element is measured and moved from the HTML document to 
+   This function first converts the TeX string aTeX into a display MathML element
+   which is temporarily inserting it into a HTML document.
+   The MathML element is then measured and moved from the HTML document to 
    a SVG document. This SVG document is in turn serialized as a base64 string
    which is finally used as the `src` attribute value of an `<img>` element.
    The function returns that `<img>` element.
