@@ -98,7 +98,7 @@ The TeXZilla converter will save the TeX source in a [semantics annotation](http
 Note: this requires TeXZilla >= 0.9.7.
 
   TeXZilla has some special modes that can be enabled to modify its parsing
-behavior. For example in the [safe mode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetsafemode) will forbid the links and other
-MathML output that could be used for XSS injections. The
+behavior. For instance, the [safe mode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetsafemode) will forbid the links and other
+MathML output that could be used by evil users for XSS injections. The
 [itex identifier mode](https://github.com/fred-wang/TeXZilla/wiki/Public-API#texzillasetitexidentifiermode) forces TeXZilla to treat sequences of letters as
 one MathML `<mi>` token, to align with itex's behavior.
