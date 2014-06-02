@@ -14,7 +14,7 @@
       TeXZilla.toMathML = function(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
 
   is the same as TeXZilla.toMathMLString, but returns a MathML DOM element. This
-  requires to have a DOMParser API available (see [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below).
+  requires to have a DOMParser instance supporting the `application/xml` type (see [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below).
 
 ## TeXZilla.toImage
 
@@ -36,11 +36,14 @@
    to `64px`. Finally, the optional parameter aDocument indicates the host HTML
    document to use for the measuring step and defaults to `window.document`.
 
-   This requires to have a DOMParser and XMLSerializer API available (see
+   This requires to have DOMParser and XMLSerializer instances available (see
    [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) and
-   [TeXZilla.setXMLSerializer](#wiki-texzillasetxmlserializer) below).
-   Because of the measuring step and because the size of the MathML element is
-   context dependent, this function is really likely to only work in the a Web
+   [TeXZilla.setXMLSerializer](#wiki-texzillasetxmlserializer) below) as
+   well as a DOM Level 1 API to manipulate trees and support for
+   the HTMLImageElement.
+   Because of the measuring step, because the size of the MathML element is
+   context dependent, and because of the API required,
+   this function is really likely to only work in the a Web
    browser context, typically to generate dynamic mathematical formulas in
    2D or WebGL canvas.
 
@@ -65,8 +68,9 @@
   The optional boolean aThrowExceptionOnError indicates whether TeXZilla should
   throw an exception when parsing fails.
 
-   This requires to have a DOMParser API available (see
-   [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below).
+   This requires to have a DOMParser instance available (see
+   [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below) as well as the corresponding DOM Level 1 API  
+   to handle trees.
    This requires TeXZilla >= 0.9.7.
 
 ## TeXZilla.getTeXSource
@@ -75,8 +79,9 @@
 
   returns the TeX source attached to aMathMLElement via a semantics annotation
   or null if none is found. aMathMLElement is either a string or a MathML DOM
-  element. This requires to have a DOMParser API available (see
-  [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below).
+  element. This requires to have a DOMParser instance available (see
+  [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) below) and the corresponding
+  DOM API to handle trees.
 
 ## TeXZilla.setDOMParser
 
