@@ -21,7 +21,7 @@
      TeXZilla.toImage = function(aTeX, aRTL, aRoundToPowerOfTwo, aSize, aDocument)
 
    This function first converts the TeX string aTeX into a display MathML element
-   which is temporarily inserting it into a HTML document.
+   which is temporarily inserted into a HTML document.
    The MathML element is then measured and moved from the HTML document to 
    a SVG document. This SVG document is in turn serialized as a base64 string
    which is finally used as the `src` attribute value of an `<img>` element.
