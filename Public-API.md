@@ -39,8 +39,8 @@
    This requires to have DOMParser and XMLSerializer instances available (see
    [TeXZilla.setDOMParser](#wiki-texzillasetdomparser) and
    [TeXZilla.setXMLSerializer](#wiki-texzillasetxmlserializer) below) as
-   well as a DOM Level 1 API to manipulate trees and support for
-   the HTMLImageElement.
+   well as a DOM Level 1 API to manipulate trees, support for
+   the HTMLImageElement and the [window.btoa](https://developer.mozilla.org/en-US/docs/Web/API/window.btoa) function.
    Because of the measuring step, because the size of the MathML element is
    context dependent, and because of the API required,
    this function is really likely to only work in the a Web
