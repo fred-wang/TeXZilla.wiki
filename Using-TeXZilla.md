@@ -80,8 +80,8 @@ The TeXZilla converter will save the TeX source in a [semantics annotation](http
 
 ### Setting the DOM Parser and XML serializer
 
-  Some TeXZilla functions require a DOM Parser and XML serializer. If `new DOMParser()` or `new XMLSerializer()` does not work in your Javascript program, you must set the DOM parser / XML Serializer by hand using the [setDOMParser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser) and
-[setXMLSerializer](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetxmlserializer) function. For example using Mozilla's XPCOM interface:
+  Some TeXZilla functions require a DOM Parser or XML serializer. If `new DOMParser()` or `new XMLSerializer()` does not work in your Javascript program, you must set the DOM parser / XML Serializer by hand using the [setDOMParser](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetdomparser) and
+[setXMLSerializer](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillasetxmlserializer) functions. For example using Mozilla's XPCOM interface:
 
       TeXZilla.setDOMParser(Components.
                             classes["@mozilla.org/xmlextras/domparser;1"].
