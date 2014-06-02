@@ -3,7 +3,7 @@
       TeXZilla.toMathMLString = function(aTeX, aDisplay, aRTL, aThrowExceptionOnError)
 
   converts the TeX string aTeX into a MathML source and return the corresponding string.
-. The optional boolean
+  The optional boolean
   aDisplay and aRTL indicates whether the MathML output should be in display
   mode and in RTL direction respectively. The optional boolean
   aThrowExceptionOnError indicates whether TeXZilla should throw an
