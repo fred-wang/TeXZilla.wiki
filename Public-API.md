@@ -113,7 +113,7 @@
    enables or disables
    [itex identifier](http://golem.ph.utexas.edu/~distler/blog/itex2MMLcommands.html)
    mode as indicated by the boolean aEnable.
-   By this is disabled but if you enable it, a sequence of basic latin letters
+   By default this is disabled but if you enable it, a sequence of basic latin letters
    (a, b, ... z, A, B, C, ..., Z) such as `$pin$` will generate a single MathML
    token `<mi>pin</mi>`. Other letters e.g. Greek or Arabic will still be treated
    as individual tokens. This requires TeXZilla >= 0.9.7.
