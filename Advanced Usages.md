@@ -68,6 +68,10 @@ Here is a more complex pipe where programs like `echo`, `markdown`, `TeXZilla` a
         <!-- HTML5 document -->
         <p>This is a <strong>Markdown</strong> document with a <em>math formula</em>: <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow></msqrt></mrow><annotation encoding="TeX"> z = \sqrt{x^2 + y^2} </annotation></semantics></math></p>
 
+### Using TeXZilla in your Java programs
+
+After [issue 38](https://github.com/fred-wang/TeXZilla/issues/38) is fixed, it is now possible to execute TeXZilla in your Java program, using the Javascript engines shipped by default (Rhino for Java 6 and 7; Nashorn in Java >= 8). See [this Java program](http://fred-wang.github.io/TeXZilla/examples/TeXZillaParser.java) as an example.
+
 ### Inserting mathematical formulas in a canvas
 
 The [toImage](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatoimage) function let you dynamically generate `<img>` elements that can be embedded in a 2D or WebGL canvas. See the [toImage.html](http://fred-wang.github.io/TeXZilla/examples/toImage.html) and the [toImageWebGL.html](http://fred-wang.github.io/TeXZilla/examples/toImageWebGL.html) demos.
