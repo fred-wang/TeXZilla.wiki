@@ -6,12 +6,12 @@ TeXZilla is a Javascript LaTeX-to-MathML converter compatible with Unicode.
 MathML is the standard markup to render mathematical formulas on Web pages
 (and related media such as ebooks, mobile apps, mail clients etc), Javascript is
 the programming language natively supported by Web rendering engines and Unicode
-the standard for character encoding. This essentially means that TeXZilla
-provides a way to *display* mathematical formulas in all modern Web-based
+the standard for character encoding. This essentially means that these languages
+provide a way to *display* mathematical formulas in all modern Web-based
 systems.
 
 LaTeX is a typesetting system that is particularly popular for producing
-technical and scientific documentation. In particular, it defines a synta
+technical and scientific documentation. In particular, it defines a syntax
 to easily *write* mathematical formulas on the keyboard.
 However, note that the LaTeX language is not really standard.
 The reference LaTeX support used by TeXZilla is the one provided by
@@ -28,7 +28,9 @@ If you are not familiar with LaTeX, the idea is to use special commands like
 `\frac{a^2+b}{13}` to write a fraction or
 `\begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}` to write
 matrices. Note that the reserved characters can be obtained by special commands
-for example `\backslash \{ \}` for backslashes and braces.
+for example `\backslash \{ \}` for backslashes and braces. A very good
+overview is provided on
+[WikiBooks](https://en.wikibooks.org/wiki/LaTeX/Mathematics).
 
 LaTeX tries to interpret the mathematical tokens with basic semantics and this
 has impact on the mathematical rendering. For example the `+` is an operator
