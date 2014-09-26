@@ -49,6 +49,7 @@ If you want to use the latest development version, you can just link to `http://
 
 ### TeXZilla syntax
 
-TeXZilla uses a [context-free grammar](https://raw.github.com/fred-wang/TeXZilla/master/TeXZilla.jison) based on the one of [itex2MML](http://golem.ph.utexas.edu/~distler/blog/itex2MMLcommands.html), which itself inspired from AMS LaTeX. For now, we refer to the itex2MML documentation. TODO: we should give more details here when TeXZilla 1.0 is released!
-
-See also [Compatibility Notes](https://github.com/fred-wang/TeXZilla/wiki/Compatibility-Notes)
+TeXZilla uses a [context-free grammar](https://raw.github.com/fred-wang/TeXZilla/master/TeXZilla.jison) based on the one of [itex2MML](http://golem.ph.utexas.edu/~distler/blog/itex2MMLcommands.html), which itself inspired from AMS LaTeX.
+The lexical analysis is also based in itex2MML as well as on the
+[W3C's unicode.xml file](http://www.w3.org/2003/entities/2007xml/unicode.xml).
+See the [TeXZilla commands](https://github.com/fred-wang/TeXZilla/wiki/Commands.md) for more details.
