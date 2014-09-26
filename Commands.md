@@ -6,9 +6,7 @@ TeXZilla is a Javascript LaTeX-to-MathML converter compatible with Unicode.
 MathML is the standard markup to render mathematical formulas on Web pages
 (and related media such as ebooks, mobile apps, mail clients etc), Javascript is
 the programming language natively supported by Web rendering engines and Unicode
-the standard for character encoding. This essentially means that these languages
-provide a way to *display* mathematical formulas in all modern Web-based
-systems.
+the standard for character encoding.
 
 LaTeX is a typesetting system that is particularly popular for producing
 technical and scientific documentation. In particular, it defines a syntax
