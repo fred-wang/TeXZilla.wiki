@@ -10,25 +10,33 @@ the standard for character encoding.
 
 LaTeX is a typesetting system that is particularly popular for producing
 technical and scientific documentation. In particular, it defines a syntax
-to easily *write* mathematical formulas on the keyboard.
-However, note that the LaTeX language is not really standard.
+to easily write mathematical formulas on the keyboard. This syntax is currently
+the de facto standard for that task, although other simple syntaxes are
+commonly used such as [ASCIIMathML](http://www1.chapman.edu/~jipsen/mathml/asciimath.html) or [Mathematica](http://www.wolfram.com/mathematica/).
+
+However, note that the LaTeX language is not really a standard in the strict
+sense. There are many LaTeX commands, macros and packages and new ones are
+always invented to cover the need of different communities.
+TeXZilla is intended to remain small and will
+not support all the imaginable LaTeX commands, even less those used in non-math
+mode. For a LaTeX-to-XML converter with a very good coverage we recommend to
+check [LaTeXML](http://dlmf.nist.gov/LaTeXML/) instead.
+
 The reference LaTeX support used by TeXZilla is the one provided by
 [itex2MML](https://golem.ph.utexas.edu/~distler/blog/itex2MMLcommands.html),
-which is itself based on AMS LaTeX and should cover what most people need
-to write mathematical formulas. TeXZilla is intended to remain small and will
-not support all the imaginable LaTeX commands (even less those used in non-math
-mode). For a LaTeX-to-XML converter with a very good coverage see
-[LaTeXML](http://dlmf.nist.gov/LaTeXML/) instead.
+which should cover what the majority of people need to write mathematical
+formulas. If you are already familiar with LaTeX you can just check the
+itex2MML page and check the
+[main differences with itex2MML](https://github.com/fred-wang/TeXZilla/wiki/Commands#main-differences-with-itex2mml).
 
 ### Basic syntax and Unicode characters
 
-If you are not familiar with LaTeX, the idea is to use special commands like
-`\frac{a^2+b}{13}` to write a fraction or
+The idea of LaTeX idea is to use special commands (with a backslash prefix)
+followed by arguments (enclosed in braces) to do special layout. For
+example, `\frac{a^2+b}{13}` is used to write a fraction or
 `\begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}` to write
 matrices. Note that the reserved characters can be obtained by special commands
-for example `\backslash \{ \}` for backslashes and braces. A very good
-overview is provided on
-[WikiBooks](https://en.wikibooks.org/wiki/LaTeX/Mathematics).
+for example `\backslash \{ \}` for backslashes and braces.
 
 LaTeX tries to interpret the mathematical tokens with basic semantics and this
 has impact on the mathematical rendering. For example the `+` is an operator
@@ -39,6 +47,30 @@ write `∑_{n=1}^{+∞} \frac{1}{n^2} = \frac{π^2}{6}` or
 `س = \frac{-ب\pm\sqrt{ب^٢-٤اج}}{٢ا}` and the summation symbol `∑` will be
 interpreted as an operator while the Arabic letter `س` is interpreted as a
 mathematical variable.
+
+### Numbers
+
+The following commands or Unicode characters are interpreted as numbers:
+
+* `\infty`, `\infinity` and `∞`
+
+* A nonempty sequence of roman digits `0123456789`, optionally
+  followed by a dot `.` plus another nonempty sequence of roman digits. For
+  example, `121` or `0.2031`.
+
+* A nonempty sequence of Arabic digits `٠١٢٣٤٥٦٧٨٩`, optionally
+  followed by a Arabic decimal separator `٫` plus another nonempty sequence of
+  Arabic digits. For example, `١٢١` or `٠٫٢٠٣١`.
+
+* A nonempty sequences of bold `𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗`, double-struck
+  `𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡`, sans-serif `𝟢𝟣𝟤𝟥𝟦𝟧𝟨𝟩𝟪𝟫`, sans-serif bold
+  `𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵` or monospace `𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿` digits.
+
+As indicated on the itex2MML page, numbers are very culture-dependent. You can
+use the `\itexnum{...}` command or the `\mn{...}` to force TeXZilla to
+interpret the argument as a number.
+
+### TODO
 
 ### Main differences with itex2MML
 
