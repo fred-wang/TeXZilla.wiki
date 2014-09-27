@@ -50,9 +50,10 @@ mathematical variable.
 
 ### Numbers
 
-The following commands or Unicode characters are interpreted as numbers:
+The following commands or Unicode characters are interpreted as numbers
+(`<mn>` in MathML):
 
-* `\infty`, `\infinity` and `∞`
+* `\infty`, `\infinity` and `∞`, all of them producing the infinity sign.
 
 * A nonempty sequence of roman digits `0123456789`, optionally
   followed by a dot `.` plus another nonempty sequence of roman digits. For
@@ -67,8 +68,96 @@ The following commands or Unicode characters are interpreted as numbers:
   `𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵` or monospace `𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿` digits.
 
 As indicated on the itex2MML page, numbers are very culture-dependent. You can
-use the `\itexnum{...}` command or the `\mn{...}` to force TeXZilla to
+use the `\itexnum{...}` command or the `\mn{...}` command to force TeXZilla to
 interpret the argument as a number.
+
+### Identifiers
+
+The following commands or Unicode characters are interpreted as identifiers
+(`<mi>` in MathML):
+
+* In general, all the Unicode characters with mathclass "Alphabetic" in the
+  W3C's `unicode.xml` file (modulo some changes to align with itex2MML commands
+  below) and their associated AMS LaTeX commands to produce them, if any.
+
+* LaTeX commands producing a single greek letter: 
+`\alpha` (= `α`),
+`\beta` (= `β`),
+`\gamma` (= `γ`),
+`\delta` (= `δ`),
+`\epsilon` (= `ϵ`),
+`\backepsilon` (= `϶`),
+`\varepsilon` (= `ε`),
+`\zeta` (= `ζ`),
+`\eta` (= `η`),
+`\theta` (= `θ`),
+`\vartheta` (= `ϑ`),
+`\iota` (= `ι`),
+`\kappa` (= `κ`),
+`\varkappa` (= `ϰ`),
+`\lambda` (= `λ`),
+`\mu` (= `μ`),
+`\nu` (= `ν`),
+`\xi` (= `ξ`),
+`\omicron` (= `ℴ`),
+`\pi` (= `π`),
+`\varpi` (= `ϖ`),
+`\rho` (= `ρ`),
+`\varrho` (= `ϱ`),
+`\sigma` (= `σ`),
+`\varsigma` (= `ς`),
+`\tau` (= `τ`),
+`\upsilon` (= `υ`),
+`\phi` (= `ϕ`),
+`\varphi` (= `φ`),
+`\chi` (= `χ`),
+`\psi` (= `ψ`),
+`\omega` (= `ω`),
+`\Alpha` (= `Α`),
+`\Beta` (= `Β`),
+`\Gamma` (= `Γ`),
+`\Delta` (= `Δ`),
+`\Zeta` (= `Ζ`),
+`\Eta` (= `Η`),
+`\Theta` (= `Θ`),
+`\Iota` (= `Ι`),
+`\Kappa` (= `Κ`),
+`\Lambda` (= `Λ`),
+`\Mu` (= `Μ`),
+`\Nu` (= `Ν`),
+`\Xi` (= `Ξ`),
+`\Pi` (= `Π`),
+`\Rho` (= `Ρ`),
+`\Sigma` (= `Σ`),
+`\Tau` (= `Τ`),
+`\Upsilon` (= `ϒ`),
+`\Phi` (= `Φ`),
+`\Psi` (= `Ψ`),
+`\Omega` (= `Ω`),
+`\digamma` (= `ϝ`),
+`\mho` (= `℧`).
+
+* LaTeX commands producing a single symbol:
+`\aleph` (= `ℵ`),
+`\beth` (= `ℶ`),
+`\ell` (= `ℓ`),
+`\hbar` (= `ℏ`),
+`\Im` (= `ℑ`),
+(`\imath` = `ı`),
+`\jmath`
+(= `ȷ`),
+`\eth` (= `ð`),
+`\Re` (= `ℜ`),
+`\wp` (= `℘`),
+`\emptyset` (= `\varnothing` = `∅`).
+
+* LaTeX commands `\$`, `\%`, `\&` producing the ASCII characters $, % and &.
+
+You can use the `\mi{...}` command to force TeXZilla to
+interpret the argument as an identifier.
+
+### 
+
 
 ### TODO
 
@@ -107,5 +196,5 @@ supported. The main differences are the following:
   [W3C's unicode.xml file](http://www.w3.org/2003/entities/2007xml/unicode.xml)
   and other custom rules (or otherwise fallback to `<mtext>`). You can always
   override this semantics using the commands `\mi` (mathematical identifier),
-  `\mn` (number), ̀\mo` (operator), `\ms` (string) and `\mtext` (text).
+  `\mn` (number), `\mo` (operator), `\ms` (string) and `\mtext` (text).
   These are not supported by itex2MML, which operates on ASCII input instead.
