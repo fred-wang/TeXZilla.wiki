@@ -73,12 +73,13 @@ interpret the argument as a number.
 
 ### Identifiers
 
-The following commands or Unicode characters are interpreted as identifiers
-(`<mi>` in MathML):
+The following commands or Unicode characters are interpreted as single-char
+identifiers (`<mi>` in MathML):
 
 * In general, all the Unicode characters with mathclass "Alphabetic" in the
   W3C's `unicode.xml` file (modulo some changes to align with itex2MML commands
   below) and their associated AMS LaTeX commands to produce them, if any.
+  This includes in particular the Arabic letters `غظضذخثتشرقصفعسنملكيطحزوهدجب`.
 
 * LaTeX commands producing a single greek letter: 
 `\alpha` (= `α`),
