@@ -70,7 +70,7 @@ Here is a more complex pipe where programs like `echo`, `markdown`, `TeXZilla` a
 
 ### Using TeXZilla in your Java programs
 
-It is possible to execute TeXZilla in your Java program, using the `ScriptEngineManager` and the Javascript engines shipped by default (Rhino for Java 6 and 7; Nashorn since Java 8). For example
+It is possible to execute TeXZilla in your Java programs, using the `ScriptEngineManager` and the Javascript engines shipped by default (Rhino for Java 6 and 7; Nashorn since Java 8). For example
 
         ScriptEngineManager scriptEngineManager =
             new ScriptEngineManager();
