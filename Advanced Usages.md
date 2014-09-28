@@ -70,7 +70,20 @@ Here is a more complex pipe where programs like `echo`, `markdown`, `TeXZilla` a
 
 ### Using TeXZilla in your Java programs
 
-After [issue 38](https://github.com/fred-wang/TeXZilla/issues/38) is fixed, it is now possible to execute TeXZilla in your Java program, using the Javascript engines shipped by default (Rhino for Java 6 and 7; Nashorn in Java >= 8). See [this Java program](http://fred-wang.github.io/TeXZilla/examples/TeXZillaParser.java) as an example.
+It is possible to execute TeXZilla in your Java program, using the `ScriptEngineManager` and the Javascript engines shipped by default (Rhino for Java 6 and 7; Nashorn since Java 8). For example
+
+        ScriptEngineManager scriptEngineManager =
+            new ScriptEngineManager();
+        ScriptEngine jsEngine =
+            scriptEngineManager.getEngineByName("nashorn");
+        jsEngine.eval(new FileReader(TEXZILLA_JS));
+        Object TeXZilla = jsEngine.get("TeXZilla");
+        Invocable invocable = (Invocable) jsEngine;
+        String output =
+            invocable.invokeMethod(TeXZilla,
+                                   "toMathMLString", "\\sqrt{x^2 - y}");
+
+See [this Java program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.java) for a more complete example.
 
 ### Inserting mathematical formulas in a canvas
 
