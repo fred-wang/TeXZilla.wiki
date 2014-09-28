@@ -76,7 +76,7 @@ It is possible to execute TeXZilla in your Java programs, using the `ScriptEngin
             new ScriptEngineManager();
         ScriptEngine jsEngine =
             scriptEngineManager.getEngineByName("nashorn");
-        jsEngine.eval(new FileReader(TEXZILLA_JS));
+        jsEngine.eval(new FileReader("/path/to/TeXZilla.js"));
         Object TeXZilla = jsEngine.get("TeXZilla");
         Invocable invocable = (Invocable) jsEngine;
         String output =
