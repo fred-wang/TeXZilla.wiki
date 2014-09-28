@@ -30,8 +30,8 @@ itex2MML page and check the
 ### Basic syntax and Unicode characters
 
 The idea of LaTeX idea is to use special commands (with a backslash prefix)
-followed by arguments (enclosed in braces) to do special layout. For
-example, `\frac{a^2+b}{13}` is used to write a fraction or
+followed by arguments to do special layout. The braces can be used to do some
+grouping. For example, `\frac{a^2+b}{13}` is used to write a fraction or
 `\begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}` to write
 matrices. Note that the reserved characters can be obtained by special commands
 for example `\backslash \{ \}` for backslashes and braces.
@@ -547,7 +547,35 @@ operators (`<mo>` in MathML):
   `\oint` (= `\conint` = `\contourintegral` = `∮`).
 
 You can use the `\mo{...}` command to force TeXZilla to
-interpret the argument as an operator.
+interpret the argument as an operator. Note that the spacing of operators is
+taken from the MathML operator dictionary and the default might not be good
+for custom operators. Hence you might instead want to try the commands
+`\operatorname{...}, `\mathop{...}`, `\mathbin{...}`, `\mathrel{...}` to
+define operators with spacing.
+
+### Fractions, Sub/Superscripts and Roots
+
+The following commands or Unicode characters can be used to generate
+mathematical constructions involving fractions, sub/superscripts and roots
+(`<mfrac>`, `<msub>`, `<msup>`, `<msubsup>`, `<mmultiscripts>`, `<msqrt>`
+and `<mroot>` in MathML):
+
+* The caret character `^` can be used to raise something and the underscore (_)
+  to lower something. For example `u_{n+2} = u_{n+1}^2 + u_n + k^2`.
+
+* A fraction is created using the `\frac{...}{...}` command, where the
+  first argument is the numerator and the second argument the denominator.
+  For example `\frac{1}{2} = 0.5`. Similarly, the `\binom{...}{...}` command
+  is used to write a binomial coefficient, for instance
+  `\frac{n!}{k!(n-k)!} = \binom{n}{k}`. The `\tfrac{...}` and `\tbinom{...}`
+  commands as well as the `{... \over ...}` syntax are also supported.
+
+* The command `\sqrt{...}` allows to write the square root of its argument.
+  It can take an optional argument in bracket indicating the root index:
+  `\sqrt[...]{...}` and is equivalent to the command `\root{...}{...}`.
+  For example `2 = \sqrt{4} = \sqrt[3]{8} = \root{3}{8}`.
+
+...
 
 ### TODO
 
