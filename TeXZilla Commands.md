@@ -23,9 +23,7 @@ check [LaTeXML](http://dlmf.nist.gov/LaTeXML/) instead.
 The reference LaTeX support used by TeXZilla is the one provided by
 [itex2MML](https://golem.ph.utexas.edu/~distler/blog/itex2MMLcommands.html),
 which should cover what the majority of people need to write mathematical
-formulas. If you are already familiar with LaTeX you can just check the
-itex2MML page and check the
-[main differences with itex2MML](https://github.com/fred-wang/TeXZilla/wiki/Commands#main-differences-with-itex2mml).
+formulas.
 
 ### Basic syntax and Unicode characters
 
@@ -34,7 +32,10 @@ followed by arguments to do special layout. The braces can be used to do some
 grouping. For example, `\frac{a^2+b}{13}` is used to write a fraction or
 `\begin{pmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{pmatrix}` to write
 matrices. Note that the reserved characters can be obtained by special commands
-for example `\backslash \{ \}` for backslashes and braces.
+for example `\backslash \{ \}` for backslashes and braces. You will easily find
+LaTeX tutorials on the Web but again, note that the reference syntax is the
+one of itex2MML, which might differ from the one of the usual LaTeX
+distributions.
 
 LaTeX tries to interpret the mathematical tokens with basic semantics and this
 has impact on the mathematical rendering. For example the `+` is an operator
@@ -77,7 +78,8 @@ identifiers (`<mi>` in MathML):
 * In general, all the Unicode characters with mathclass "Alphabetic" in the
   W3C's `unicode.xml` file (modulo some changes to align with itex2MML commands
   below) and their associated AMS LaTeX commands to produce them, if any.
-  This includes in particular the Arabic letters `غظضذخثتشرقصفعسنملكيطحزوهدجب`.
+  This includes in particular the Arabic letters `غظضذخثتشرقصفعسنملكيطحزوهدجب`
+  as well as [Mathematical Alphanumeric Symbols](https://en.wikipedia.org/wiki/Mathematical_Alphanumeric_Symbols).
 
 * LaTeX commands producing a single greek letter: 
 `\alpha` (= `α`),
@@ -552,32 +554,6 @@ taken from the MathML operator dictionary and the default might not be good
 for custom operators. Hence you might instead want to try the commands
 `\operatorname{...}, `\mathop{...}`, `\mathbin{...}`, `\mathrel{...}` to
 define operators with spacing.
-
-### Fractions, Sub/Superscripts and Roots
-
-The following commands or Unicode characters can be used to generate
-mathematical constructions involving fractions, sub/superscripts and roots
-(`<mfrac>`, `<msub>`, `<msup>`, `<msubsup>`, `<mmultiscripts>`, `<msqrt>`
-and `<mroot>` in MathML):
-
-* The caret character `^` can be used to raise something and the underscore (_)
-  to lower something. For example `u_{n+2} = u_{n+1}^2 + u_n + k^2`.
-
-* A fraction is created using the `\frac{...}{...}` command, where the
-  first argument is the numerator and the second argument the denominator.
-  For example `\frac{1}{2} = 0.5`. Similarly, the `\binom{...}{...}` command
-  is used to write a binomial coefficient, for instance
-  `\frac{n!}{k!(n-k)!} = \binom{n}{k}`. The `\tfrac{...}` and `\tbinom{...}`
-  commands as well as the `{... \over ...}` syntax are also supported.
-
-* The command `\sqrt{...}` allows to write the square root of its argument.
-  It can take an optional argument in bracket indicating the root index:
-  `\sqrt[...]{...}` and is equivalent to the command `\root{...}{...}`.
-  For example `2 = \sqrt{4} = \sqrt[3]{8} = \root{3}{8}`.
-
-...
-
-### TODO
 
 ### Main differences with itex2MML
 
