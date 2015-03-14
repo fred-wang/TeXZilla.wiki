@@ -106,7 +106,7 @@ See [this Python program](https://github.com/fred-wang/TeXZilla/blob/master/exam
 
 Perl has various modules providing Javascript interfaces. However, the JE module (Pure-Perl ECMAScript) seems too slow to execute TeXZilla so you'd better use an interface to a Javascript engines like SpiderMonkey or V8. See [this Perl program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.pl) for an example using the Javascript::V8 module.
 
-### Using Ruby in your Perl programs
+### Using TeXZilla in your Ruby programs
 
 Ruby has various modules providing Javascript interfaces. See [this Ruby program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.rb) for an example using therubyracer (V8). Note that they are Ruby bindings for [itex2MML](https://golem.ph.utexas.edu/~distler/blog/itex2MML.html), which should provide equivalent support as TeXZilla.
 
