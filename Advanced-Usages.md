@@ -87,7 +87,7 @@ See [this Java program](https://github.com/fred-wang/TeXZilla/blob/master/exampl
 
 ### Using TeXZilla in your Python programs
 
-It is possible to execute TeXZilla in your Python programs, using the [SpiderMonkey](https://github.com/davisp/python-spidermonkey) bridge module. Here is a sequence of commands from the Python interpreter:
+You can use one of the Python interface to a Javascript interpreter to run TeXZilla. For example, here is here is a sequence of commands from the Python interpreter using the [SpiderMonkey](https://github.com/davisp/python-spidermonkey) bridge module:
 
       >>> import spidermonkey
       >>> rt = spidermonkey.Runtime()
@@ -105,6 +105,10 @@ See [this Python program](https://github.com/fred-wang/TeXZilla/blob/master/exam
 ### Using TeXZilla in your Perl programs
 
 Perl has various modules providing Javascript interfaces. However, the JE module (Pure-Perl ECMAScript) seems too slow to execute TeXZilla so you'd better use an interface to a Javascript engines like SpiderMonkey or V8. See [this Perl program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.pl) for an example using the Javascript::V8 module.
+
+### Using Ruby in your Perl programs
+
+Ruby has various modules providing Javascript interfaces. See [this Ruby program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.rb) for an example using therubyracer (V8).
 
 ### Inserting mathematical formulas in a canvas
 
