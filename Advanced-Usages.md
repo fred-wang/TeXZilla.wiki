@@ -85,6 +85,23 @@ It is possible to execute TeXZilla in your Java programs, using the `ScriptEngin
 
 See [this Java program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.java) for a more complete example.
 
+### Using TeXZilla in your Python programs
+
+It is possible to execute TeXZilla in your Python programs, using the [SpiderMonkey](https://github.com/davisp/python-spidermonkey) bridge module. Here is a sequence of commands from the Python interpreter:
+
+      >>> import spidermonkey
+      >>> rt = spidermonkey.Runtime()
+      >>> cx = rt.new_context()
+      >>> f = open("TeXZilla.js")
+      >>> cx.execute(f.read())
+      u'use strict'
+      >>> f.close()
+      >>> TeXZilla = cx.execute("TeXZilla")
+      >>> print(TeXZilla.toMathMLString("\\sqrt{x^2-y}"))
+      <math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>-</mo><mi>y</mi></mrow></msqrt><annotation encoding="TeX">\sqrt{x^2-y}</annotation></semantics></math>
+
+See [this Python program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.py) for a more complete example.
+
 ### Inserting mathematical formulas in a canvas
 
 The [toImage](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatoimage) function let you dynamically generate `<img>` elements that can be embedded in a 2D or WebGL canvas. See the [toImage.html](http://fred-wang.github.io/TeXZilla/examples/toImage.html) and the [toImageWebGL.html](http://fred-wang.github.io/TeXZilla/examples/toImageWebGL.html) demos.
