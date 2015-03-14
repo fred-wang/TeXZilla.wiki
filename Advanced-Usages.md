@@ -108,7 +108,7 @@ Perl has various modules providing Javascript interfaces. However, the JE module
 
 ### Using Ruby in your Perl programs
 
-Ruby has various modules providing Javascript interfaces. See [this Ruby program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.rb) for an example using therubyracer (V8).
+Ruby has various modules providing Javascript interfaces. See [this Ruby program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.rb) for an example using therubyracer (V8). Note that they are Ruby bindings for [itex2MML](https://golem.ph.utexas.edu/~distler/blog/itex2MML.html), which should provide equivalent support as TeXZilla.
 
 ### Inserting mathematical formulas in a canvas
 
