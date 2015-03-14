@@ -38,6 +38,7 @@ If you want to use the latest development version, you can just link to `http://
 * [Using TeXZilla as a Web server](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#wiki-using-texzilla-as-a-web-server)
 * [Using TeXZilla as a stream filter](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#using-texzilla-as-a-stream-filter)
 * [Using TeXZilla in your Java programs](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#using-texzilla-in-your-java-programs)
+* [Using TeXZilla in your Python programs](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#using-texzilla-in-your-python-programs)
 * [Inserting mathematical formulas in a canvas](https://github.com/fred-wang/TeXZilla/wiki/Advanced-Usages#inserting-mathematical-formulas-in-a-canvas)
 
 ### Applications and Web pages using TeXZilla
