@@ -102,6 +102,10 @@ It is possible to execute TeXZilla in your Python programs, using the [SpiderMon
 
 See [this Python program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.py) for a more complete example.
 
+### Using TeXZilla in your Perl programs
+
+Perl has various modules providing Javascript interfaces. However, the JE module (Pure-Perl ECMAScript) seems too slow to execute TeXZilla so you'd better use an interface to a Javascript engines like SpiderMonkey or V8. See [this Perl program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.pl) for an example using the Javascript::V8 module.
+
 ### Inserting mathematical formulas in a canvas
 
 The [toImage](https://github.com/fred-wang/TeXZilla/wiki/Public-API#wiki-texzillatoimage) function let you dynamically generate `<img>` elements that can be embedded in a 2D or WebGL canvas. See the [toImage.html](http://fred-wang.github.io/TeXZilla/examples/toImage.html) and the [toImageWebGL.html](http://fred-wang.github.io/TeXZilla/examples/toImageWebGL.html) demos.
