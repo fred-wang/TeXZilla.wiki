@@ -7,6 +7,7 @@ Below are some applications and Web pages using TeXZilla. Feel free to add your 
 ## Plugins for Javascript Libraries
 
 * [TeXZilla CKeditor plugin](http://ckeditor.com/addon/texzilla), [source code here](https://github.com/r-gaia-cs/CKEditor-TeXZilla/)
+* [TiddlyWiki5 TeXZilla plugin](https://github.com/joerenes/TW5-TeXZilla), [source code here](https://github.com/joerenes/TW5-TeXZilla), [demo](http://tw5-texzilla.tiddlyspot.com/)
 
 ## Mozilla Products
 
