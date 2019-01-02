@@ -104,11 +104,11 @@ See [this Python program](https://github.com/fred-wang/TeXZilla/blob/master/exam
 
 ### Using TeXZilla in your Perl programs
 
-Perl has various modules providing Javascript interfaces. However, the JE module (Pure-Perl ECMAScript) seems too slow to execute TeXZilla so you'd better use an interface to a Javascript engines like SpiderMonkey or V8. See [this Perl program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.pl) for an example using the Javascript::V8 module.
+Perl has various modules providing Javascript interfaces. However, the JE module (Pure-Perl ECMAScript) seems too slow to execute TeXZilla so you'd better use an interface to a Javascript engines like SpiderMonkey or V8. See [this Perl program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.pl) for an example using the Javascript::V8 module. Note that there is a Perl interface to [itex2MML](https://metacpan.org/pod/MathML::itex2MML), which should provide support equivalent to TeXZilla.
 
 ### Using TeXZilla in your Ruby programs
 
-Ruby has various modules providing Javascript interfaces. See [this Ruby program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.rb) for an example using therubyracer (V8). Note that they are Ruby bindings for [itex2MML](https://golem.ph.utexas.edu/~distler/blog/itex2MML.html), which should provide equivalent support as TeXZilla.
+Ruby has various modules providing Javascript interfaces. See [this Ruby program](https://github.com/fred-wang/TeXZilla/blob/master/examples/TeXZillaParser.rb) for an example using therubyracer (V8). Note that there are Ruby bindings for [itex2MML](https://golem.ph.utexas.edu/~distler/blog/itex2MML.html), which should provide support equivalent to TeXZilla.
 
 ### Inserting mathematical formulas in a canvas
 
